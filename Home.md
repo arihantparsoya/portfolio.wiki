@@ -4,7 +4,7 @@
 
 1. (Mreged) Enabled commutative property for MatrixElement [#11084](https://github.com/sympy/sympy/pull/11084)
 
-2. (Merged) imported missing Poly function in trigsimp.py file #11067
+2. (Merged) imported missing Poly function in trigsimp.py file [#11067] (https://github.com/sympy/sympy/pull/11067)
 
 ## The Processing Foundation
 
