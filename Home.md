@@ -2,7 +2,7 @@
 
 ## SymPy
 
-1. Enabled commutative property for MatrixElement #11084 [#11084](https://github.com/)
+1. Enabled commutative property for MatrixElement [#11084](https://github.com/sympy/sympy/pull/11084)
 
 2. imported missing Poly function in trigsimp.py file #11067
 
