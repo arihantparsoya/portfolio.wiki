@@ -8,6 +8,11 @@
 
 3. (Closed) Solving (-2)**x=4 [#11104](https://github.com/sympy/sympy/pull/11104)
 
+### Issues Reported:
+
+1. integration of partial derivatives [#11107](https://github.com/sympy/sympy/issues/11107)
+
+
 ## The Processing Foundation
 
 1. (Merged) implemented curves in processing 3D library [#1213] (https://github.com/processing/p5.js/pull/1213)
