@@ -8,7 +8,7 @@
 
 3. (Closed) [#11104](https://github.com/sympy/sympy/pull/11104) Solving (-2)**x=4
 
-4. (Open) [11109](https://github.com/sympy/sympy/pull/11109) Improved solve_univariate_inequality function 
+4. (Open) [#11109](https://github.com/sympy/sympy/pull/11109) Improved solve_univariate_inequality function 
 
 ### Issues Reported:
 
