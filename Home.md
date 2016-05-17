@@ -14,6 +14,7 @@
 
 1. [#11107](https://github.com/sympy/sympy/issues/11107) Integration of partial derivatives 
 
+2. [#11118](https://github.com/sympy/sympy/issues/11118) solve() gives no result when check = True 
 
 ## The Processing Foundation
 
