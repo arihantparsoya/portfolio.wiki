@@ -18,13 +18,13 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing a degree in Civil Engineering. I work on macOS Sierra with Atom as my primary text editor. I have been programming for 2 years now, i am proficient in Python, C++. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
+Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Atom as my primary text editor. I have been programming for 2 years now, I am proficient in Python, C++ and JavaScript. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
 
 I know Git as I have been using it for over a year now to contribute towards SymPy and other projects.
 
 = Contributions to SymPy =
 
-I started contributing to SymPy in May 2015. I already had some exposure to open source since I was contributing to [https://github.com/processing/p5.js P5.js] previously. Due to lack of feedback from P5.js community, I decided to stop working for P5.js. As I submitted my first PR to SymPy, the community was very responsive and then I realised that being a part of SymPy community is one of the best opportunity I can get to improve myself as programmer and do something impactful to the society.
+I started contributing to SymPy in May 2015. I already had some exposure to open source since I was contributing to [https://github.com/processing/p5.js P5.js] previously. Due to lack of feedback from P5.js community, I decided to stop working for P5.js. As I submitted my first PR to SymPy, the community was very encouraging and then I realised that being a part of SymPy community is one of the best opportunity I can get to improve myself as programmer and solve real world problems.
 
 Here is list of all of my contributions in chronological order:
 
@@ -55,20 +55,21 @@ Here is list of all of my contributions in chronological order:
 == Relevant Pull Requests ==
 
 * ('''Open''') <code>Implemented Spherical Coordinate System</code> [https://github.com/sympy/sympy/pull/11133 #11133]
+* ('''Open''') <code>[WIP] Multiple Coordinate System</code> [https://github.com/sympy/sympy/pull/12020 #12020]
 
 = The Project =
 
 == The Problem and Motivations ==
 
-It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in SymPy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups. I will focus upon:
-* How to represent the Finitely Presented Groups, free groups, semi group, free semigroup, monoids, free monoid, magma, free magmas, free abelian group, general Group and examples of groups represented by such presentations like fibonacci group and other group related algebraic structures?
-* How to represent the elements of respective Groups?
-* If respective groups of infinite order are there, then how to deal with those groups?
-* Implement respective algorithms for the computation of normalizers, centralizers, center, order, subgroups, orbit etc.
+Having Multiple Coordinate Systems in SymPy will greatly help people to solve physics problems without worrying much about coordinate systems. Currently only <code>Cartesian Coordinate System</code> is supported by sympy. I tried looking at what are possible methods to implement multiple coordinate system in SymPy by discussing with [https://github.com/brombo Alan  Bromborsky] , [https://github.com/Upabjojr Francesco Bonazzi] and [https://github.com/jbbskinny Justin Blythe]. I will focus upon:
 
-Though all Finite Groups are isomorphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
+* Creating an API which in user intuitive and aligns with already existing API for <code>Cartesian Coordinate System</code>.
+* How to have a <code>Coordinate System</code> class which is independent of system?
+* How to make the the API perform faster in the general coordinate system?
 
-After taking a basic course in Abstract Algebra, i realised that computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been contributing to SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it though). Alas! it is a proprietary software, so i would like to add Group Theory functionality that i could use in further studies.
+After taking course in Electricity and Magnetism, I realized that applying calculus operators(such as Del) in coordinate systems other than Cartesian is a difficult to do manually.
+
+I started reading basic Geometric Algebra by myself in December and I took up a reading project in <code>Differential Geometry</code> this semester to learn as much as I can related to the project. I also figured out how to implement general <code>CoordinateSystem</code> class using Lamè coeffecients with the help of [https://github.com/brombo Alan  Bromborsky] for which I submitted a PR [https://github.com/sympy/sympy/pull/12020 here].
 
 == Implementation Details ==
 
