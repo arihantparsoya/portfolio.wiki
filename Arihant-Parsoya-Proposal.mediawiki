@@ -18,17 +18,19 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Atom as my primary text editor. I have been programming for 2 years now, I am proficient in Python, C++ and JavaScript. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
+Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Atom as my primary text editor. I perfer Atom more than other editors because of its easily personalizable workflow. Atom helps me to add packages which help to improve my programming and reduce errors seamlessly. I have been programming for 2 years now, I am proficient in Python, C++ and JavaScript. I am interested in Data Visualization and Human Computer Interaction. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
 
 I know Git as I have been using it for over a year now to contribute towards SymPy and other projects.
 
-= Contributions to SymPy =
+== Programming Experience ==
+
+I have been programming in Python since past 2 years and have greatly improved my knowledge from when I began. I mostly use Python in data analysis for my data visualization projects. Python has powerful libraries 
 
 I started contributing to SymPy in May 2015. I already had some exposure to open source since I was contributing to [https://github.com/processing/p5.js P5.js] previously. Due to lack of feedback from P5.js community, I decided to stop working for P5.js. As I submitted my first PR to SymPy, the community was very encouraging and then I realised that being a part of SymPy community is one of the best opportunity I can get to improve myself as programmer and solve real world problems.
 
 Here is list of all of my contributions in chronological order:
 
-
+* ('''Merged''') <code>Implemented recursive calling of evalf() function</code> [https://github.com/sympy/sympy/pull/12096 #12096]
 * ('''Merged''') <code>Improved Latex Printing of Piecewise Functions</code> [https://github.com/sympy/sympy/pull/11897 #11897]
 * ('''Merged''') <code>Interval(oo, oo) returns S.EmptySet</code> [https://github.com/sympy/sympy/pull/11796 #11796]
 * ('''Merged''') <code>Enabled ASCII printing of Singularity Functions</code> [https://github.com/sympy/sympy/pull/11794 #11794]
@@ -61,15 +63,32 @@ Here is list of all of my contributions in chronological order:
 
 == The Problem and Motivations ==
 
-Having Multiple Coordinate Systems in SymPy will greatly help people to solve physics problems without worrying much about coordinate systems. Currently only <code>Cartesian Coordinate System</code> is supported by sympy. I tried looking at what are possible methods to implement multiple coordinate system in SymPy by discussing with [https://github.com/brombo Alan  Bromborsky] , [https://github.com/Upabjojr Francesco Bonazzi] and [https://github.com/jbbskinny Justin Blythe]. I will focus upon:
+After taking course on <code>Electricity and Magnetism</code> I realized that applying oprations in coordinate systems other than cartesian is a a tedious job. Having Multiple Coordinate Systems in SymPy will greatly help people to solve physics problems without worrying much about coordinate systems. Currently only <code>Cartesian Coordinate System</code> is supported by sympy. I tried looking at what are possible methods to implement multiple coordinate system in SymPy by discussing with [https://github.com/brombo Alan  Bromborsky] , [https://github.com/Upabjojr Francesco Bonazzi] and [https://github.com/jbbskinny Justin Blythe]. [https://github.com/Upabjojr Francesco Bonazzi] and [https://github.com/jbbskinny Justin Blythe] previously attempted to implement multiple coordinate systems usine Làme coeffecients but that process is not effecient(I will discuss this in further sections). I will focus upon:
 
 * Creating an API which in user intuitive and aligns with already existing API for <code>Cartesian Coordinate System</code>.
 * How to have a <code>Coordinate System</code> class which is independent of system?
 * How to make the the API perform faster in the general coordinate system?
 
-After taking course in Electricity and Magnetism, I realized that applying calculus operators(such as Del) in coordinate systems other than Cartesian is a difficult to do manually.
-
 I started reading basic Geometric Algebra by myself in December and I took up a reading project in <code>Differential Geometry</code> this semester to learn as much as I can related to the project. I also figured out how to implement general <code>CoordinateSystem</code> class using Lamè coeffecients with the help of [https://github.com/brombo Alan  Bromborsky] for which I submitted a PR [https://github.com/sympy/sympy/pull/12020 here].
+
+== Theory ==
+
+There are two ways to implement Multiple coordinate systems in Sympy:
+
+# Coordinate Relations and Làme Coeffecients
+
+# Metric and Christoffel Symbols
+
+=== Coordinate Relations and Làme Coeffecients ===
+
+By storing Coordinate Relations and Làme Coeffecients of the coordinate system with respect to cartesian coordinate system, we can implement calculus operators such as del, cross, divergence, etc. I have used this approach in this PR :<code>Implemented Spherical Coordinate System</code> [https://github.com/sympy/sympy/pull/11133 #11133].
+
+However, the problem with this approach is that we need to convert the vector into cartesian coordinate everytime we apply it to an operator. This can lead to slow API.
+
+To overcome this problem we need to have a coordinate system which is independent of its coordinate system.
+
+
+=== Metric and Christoffel Symbols ===
 
 == Implementation Details ==
 
