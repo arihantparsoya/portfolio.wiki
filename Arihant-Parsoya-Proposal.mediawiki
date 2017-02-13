@@ -18,15 +18,18 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Atom as my primary text editor. I perfer Atom more than other editors because of its easily personalizable workflow. Atom helps me to add packages which help to improve my programming and reduce errors seamlessly. I have been programming for 2 years now, I am proficient in Python, C++ and JavaScript. I am interested in Data Visualization and Human Computer Interaction. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
+Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Atom as my primary text editor. I perfer Atom more than other editors because of its easily personalizable workflow. Atom helps me to add packages which help to improve my programming and reduce errors seamlessly. I have been programming for 2 years now, I am proficient in Python, C++ and JavaScript. I am interested in both design and programming hence my main areas of work are Data Visualization and Human Computer Interaction. I was motivated to do this project because there is lot of imagination involved while dealing with 3D orthogonal coordinate systems. I want to help other people to solve problems using SymPy easily by making the API intuitive and easier to handle multiple coordinate in same program. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
 
 I know Git as I have been using it for over a year now to contribute towards SymPy and other projects.
 
 == Programming Experience ==
 
-I have been programming in Python since past 2 years and have greatly improved my knowledge from when I began. I mostly use Python in data analysis for my data visualization projects. Python has powerful libraries 
+I have been programming in Python since past 2 years and have greatly improved my knowledge from when I began. I mostly use Python in data analysis for my data visualization projects. Python has powerful libraries and good documentation which help any newbie quickly implement his ideas. I began using SymPy around 1 year ago to recheck my calculations and solve problems which would take long time doing by hand. This helped to improve my productivity in learning courses. I used <code>Singularity Functions</code> extensively while I was taking Solid Mechanics course. Singularity functions are helpful because it gave all the relevant things I needed(such as slope, deviation, etc).
+
+I have contributed to several data visualization projects with latest one being [[Accidents by un-natural causes in Indian States|https://info-design-lab.github.io/accident/]]. I like building new stuff and tinkering with new ideas. I created things like scrumtracker, open source gaming website, etc. I also participate in coding hackathons very frequently(my team secured 3rd place in Kandy.io).
 
 = Contributions =
+
 I started contributing to SymPy in May 2015. I already had some exposure to open source since I was contributing to [https://github.com/processing/p5.js P5.js] previously. Due to lack of feedback from P5.js community, I decided to stop working for P5.js. As I submitted my first PR to SymPy, the community was very encouraging and then I realised that being a part of SymPy community is one of the best opportunity I can get to improve myself as programmer and solve real world problems.
 
 Here is list of all of my contributions in chronological order:
@@ -90,6 +93,11 @@ To overcome this problem we need to have a coordinate system which is independen
 
 
 === Metric and Christoffel Symbols ===
+
+[https://github.com/brombo Alan  Bromborsky] stated that:
+
+<code>It would be a good idea to restrict yourself to diagonal metric tensors (orthogonal coordinate system) then inverting the metric tensor is simple and the Jacobian matrix is also diagonal.  If you have a metric tensor you would use the Christoffel symbols to calculate the derivatives of the basis vectors.  For a spherical coordinate system (r,theta,phi) the diagonal of metric tensor would be (1,r**2,r**2*sin(theta)**2)</code>
+
 
 == Implementation Details ==
 
@@ -563,18 +571,8 @@ I think this project will be a great boon in Group Theory implementation. I have
 
 = Relevant Discussions and References =
 
-1. [[Hulpke CGT-Notes|http://www.math.colostate.edu/~hulpke/talks/tala.pdf]]
+1. [[Google Group Dicsussion with Alan  Bromborsky |https://groups.google.com/d/topic/sympy/1rLwAMue_QQ/discussion]]
 
-2. [[Knuth Bendix Algorithm|http://homepage.cs.uiowa.edu/~astump/papers/thesis-wehrman.pdf]]
+2. [[Notes on Coordinate Transformations |https://www.google.co.in/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=0ahUKEwi7pbLRt4zSAhXFQY8KHTnSB4QQFggbMAA&url=http%3A%2F%2Fwww.springer.com%2Fcda%2Fcontent%2Fdocument%2Fcda_downloaddocument%2F9789400777989-c2.pdf%3FSGWID%3D0-0-45-1439019-p175484885&usg=AFQjCNF9iucwlpgvSwzDz1GavCKAfcE7mg&sig2=ldYSqXx4nOBqoFPba8pkLw]]
 
-3. [[2012 Google Groups Alexandar Makelov Proposal Discussion|https://groups.google.com/forum/#!topic/sympy/mZ8K013YWZQ]]
-
-4. [[GAP FGA Manual|http://www.gap-system.org/Manuals/pkg/fga/doc/manual.pdf]]
-
-5. [[Magma Handbook|http://magma.maths.usyd.edu.au/magma/handbook/text]]
-
-6. [[SageMath Documentation|http://doc.sagemath.org/]]
-
-7. [[Reidemeister Schreier Algorithm paper by George Havas|http://staff.itee.uq.edu.au/havas/1974h.pdf]]
-
-8. [[Kalevi Suominen's gist on Group Implementation in SymPy|https://gist.github.com/jksuom/65ab555553fe35e31764]]
+3. [[2016 Google Groups Lukas Zorich Discussion|https://groups.google.com/d/topic/sympy/Ao0b9TmLO04/discussion]]
