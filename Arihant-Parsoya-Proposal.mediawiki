@@ -34,6 +34,7 @@ I started contributing to SymPy in May 2015. I already had some exposure to open
 
 Here is list of all of my contributions in chronological order:
 
+* ('''Merged''') <code>Empty intersection returns UniversalSet</code> [https://github.com/sympy/sympy/pull/12183 #12183]
 * ('''Merged''') <code>Implemented recursive calling of evalf() function</code> [https://github.com/sympy/sympy/pull/12096 #12096]
 * ('''Merged''') <code>Improved Latex Printing of Piecewise Functions</code> [https://github.com/sympy/sympy/pull/11897 #11897]
 * ('''Merged''') <code>Interval(oo, oo) returns S.EmptySet</code> [https://github.com/sympy/sympy/pull/11796 #11796]
