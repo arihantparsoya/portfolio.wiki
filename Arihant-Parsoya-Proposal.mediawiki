@@ -60,6 +60,12 @@ Here is list of all of my contributions in chronological order:
 * ('''Merged''') <code>Enabled commutative property for MatrixElement</code> [https://github.com/sympy/sympy/pull/ #11084]
 * ('''Merged''') <code>imported missing Poly function in trigsimp.py file </code> [https://github.com/sympy/sympy/pull/11067 #11067]
 
+== Issues Reported ==
+
+* ('''Closed''') <code>Unable to solve heaviside equations</code> [https://github.com/sympy/sympy/issues/11216 #11216]
+* ('''Closed''') <code>Set range of a Symbol</code> [https://github.com/sympy/sympy/issues/11217 #11217]
+
+
 == Relevant Pull Requests ==
 
 * ('''Open''') <code>Implemented Spherical Coordinate System</code> [https://github.com/sympy/sympy/pull/11133 #11133]
