@@ -1,0 +1,592 @@
+= About Me =
+
+== Name and Contact Info ==
+
+Name: Arihant Parsoya
+
+University: [http://iitb.ac.in Indian Institute of Technology Bombay]
+
+Major: Civil Engineering
+
+email: parsoyaarihant@gmail.com
+
+github username: [https://github.com/parsoyaarihant parsoyaarihant]
+
+Blog: https://parsoyaarihant.github.io/
+
+Time Zone: IST (UTC +5:30)
+
+== Personal Background ==
+
+Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Atom as my primary text editor. I perfer Atom more than other editors because of its easily personalizable workflow. Atom helps me to add packages which help to improve my programming and reduce errors seamlessly. I have been programming for 2 years now, I am proficient in Python, C++ and JavaScript. I am interested in both design and programming hence my main areas of work are Data Visualization and Human Computer Interaction. I was motivated to do this project because there is lot of imagination involved while dealing with 3D orthogonal coordinate systems. I want to help other people to solve problems using SymPy easily by making the API intuitive and easier to handle multiple coordinate in same program. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
+
+I know Git as I have been using it for over a year now to contribute towards SymPy and other projects.
+
+== Programming Experience ==
+
+I have been programming in Python since past 2 years and have greatly improved my knowledge from when I began. I mostly use Python in data analysis for my data visualization projects. Python has powerful libraries and good documentation which help any newbie quickly implement his ideas. I began using SymPy around 1 year ago to recheck my calculations and solve problems which would take long time doing by hand. This helped to improve my productivity in learning courses. I used <code>Singularity Functions</code> extensively while I was taking Solid Mechanics course. Singularity functions are helpful because it gave all the relevant things I needed(such as slope, deviation, etc).
+
+I have contributed to several data visualization projects with latest one being [[Accidents by un-natural causes in Indian States|https://info-design-lab.github.io/accident/]]. I like building new stuff and tinkering with new ideas. I created things like scrumtracker, open source gaming website, etc. I also participate in coding hackathons very frequently(my team secured 3rd place in Kandy.io).
+
+= Contributions =
+
+I started contributing to SymPy in May 2015. I already had some exposure to open source since I was contributing to [https://github.com/processing/p5.js P5.js] previously. Due to lack of feedback from P5.js community, I decided to stop working for P5.js. As I submitted my first PR to SymPy, the community was very encouraging and then I realised that being a part of SymPy community is one of the best opportunity I can get to improve myself as programmer and solve real world problems.
+
+Here is list of all of my contributions in chronological order:
+
+* ('''Merged''') <code>Updated expr.coeff() doctstring</code> [https://github.com/sympy/sympy/pull/12201 #12201]
+* ('''Merged''') <code>Empty intersection returns UniversalSet</code> [https://github.com/sympy/sympy/pull/12183 #12183]
+* ('''Merged''') <code>Implemented recursive calling of evalf() function</code> [https://github.com/sympy/sympy/pull/12096 #12096]
+* ('''Merged''') <code>Improved Latex Printing of Piecewise Functions</code> [https://github.com/sympy/sympy/pull/11897 #11897]
+* ('''Merged''') <code>Interval(oo, oo) returns S.EmptySet</code> [https://github.com/sympy/sympy/pull/11796 #11796]
+* ('''Merged''') <code>Enabled ASCII printing of Singularity Functions</code> [https://github.com/sympy/sympy/pull/11794 #11794]
+* ('''Open''') <code>Enabled Non Integer `nu` values in bessel.rewrite()</code> [https://github.com/sympy/sympy/pull/11785 #11785]
+* ('''Closed''') <code>Raises Error instead of RuntimeWarning</code> [https://github.com/sympy/sympy/pull/11729 #11729]
+* ('''Merged''') <code>Improved distance() Function</code> [https://github.com/sympy/sympy/pull/11618 #11618]
+* ('''Merged''') <code>Improved ITE() function</code> [https://github.com/sympy/sympy/pull/11535 #11535]
+* ('''Merged''') <code>Added check_assumptions in Main Namespace</code> [https://github.com/sympy/sympy/pull/11509 #11509]
+* ('''Open''') <code>Changed Printing of Logic Expressions </code> [https://github.com/sympy/sympy/pull/11448 #11448]
+* ('''Open''') <code>Implemented Ellipsis in slicing Sympy Matrices</code> [https://github.com/sympy/sympy/pull/11392 #11392]
+* ('''Open''') <code>Creating Reals set as an alternative to S.Reals</code> [https://github.com/sympy/sympy/pull/11383 #11383]
+* ('''Merged''') <code>Enabled refine_MatMul to accept non Matrix arguments</code> [https://github.com/sympy/sympy/pull/11365 #11365]
+* ('''Merged''') <code>Making is_Mul LaTeX expressions consistent with Pretty Printer</code> [https://github.com/sympy/sympy/pull/11298 #11298]
+* ('''Merged''') <code>Assumptions in assumptions expr.__gt__</code> [https://github.com/sympy/sympy/pull/11276 #11276]
+* ('''Open''') <code>Partial derivative support for as_finite_diff</code> [https://github.com/sympy/sympy/pull/11242 #11242]
+* ('''Merged''') <code>Implemented floordiv in sympy</code> [https://github.com/sympy/sympy/pull/11213 #11213]
+* ('''Merged''') <code>Improving Floor and Ceiling functions</code> [https://github.com/sympy/sympy/pull/11210 #11210]
+* ('''Open''') <code>Enabled support for partial derivatives in as_finite_diff</code> [https://github.com/sympy/sympy/pull/11177 #11177]
+* ('''Open''') <code>Implemented Spherical Coordinate System</code> [https://github.com/sympy/sympy/pull/11133 #11133]
+* ('''Open''') <code>Improved solve_univariate_inequality function</code> [https://github.com/sympy/sympy/pull/11109 #11109]
+* ('''Merged''') <code>Enabled commutative property for MatrixElement</code> [https://github.com/sympy/sympy/pull/ #11084]
+* ('''Merged''') <code>imported missing Poly function in trigsimp.py file </code> [https://github.com/sympy/sympy/pull/11067 #11067]
+
+== Contribution to Symengine ==
+
+* ('''Merged''') <code>Improved sec(x) and csc(x) functions for x = 0 case</code> [https://github.com/symengine/symengine/pull/1020 #1020]
+* ('''Merged''') <code>Moving clang-format back to main tests</code> [https://github.com/symengine/symengine/pull/1004 #1004]
+
+
+== Issues Reported ==
+
+* ('''Closed''') <code>Unable to solve heaviside equations</code> [https://github.com/sympy/sympy/issues/11216 #11216]
+* ('''Closed''') <code>Set range of a Symbol</code> [https://github.com/sympy/sympy/issues/11217 #11217]
+
+
+== Relevant Pull Requests ==
+
+* ('''Open''') <code>Implemented Spherical Coordinate System</code> [https://github.com/sympy/sympy/pull/11133 #11133]
+* ('''Open''') <code>[WIP] Multiple Coordinate System</code> [https://github.com/sympy/sympy/pull/12020 #12020]
+
+= The Project =
+
+== The Problem and Motivations ==
+
+After taking course on <code>Electricity and Magnetism</code> I realized that applying oprations in coordinate systems other than cartesian is a a tedious job. Having Multiple Coordinate Systems in SymPy will greatly help people to solve physics problems without worrying much about coordinate systems. Currently only <code>Cartesian Coordinate System</code> is supported by sympy. I tried looking at what are possible methods to implement multiple coordinate system in SymPy by discussing with [https://github.com/brombo Alan  Bromborsky] , [https://github.com/Upabjojr Francesco Bonazzi] and [https://github.com/jbbskinny Justin Blythe]. [https://github.com/Upabjojr Francesco Bonazzi] and [https://github.com/jbbskinny Justin Blythe] previously attempted to implement multiple coordinate systems usine Làme coeffecients but that process is not effecient(I will discuss this in further sections). I will focus upon:
+
+* Creating an API which in user intuitive and aligns with already existing API for <code>Cartesian Coordinate System</code>.
+* How to have a <code>Coordinate System</code> class which is independent of system?
+* How to make the the API perform faster in the general coordinate system?
+
+I started reading basic Geometric Algebra by myself in December and I took up a reading project in <code>Differential Geometry</code> this semester to learn as much as I can related to the project. I also figured out how to implement general <code>CoordinateSystem</code> class using Lamè coeffecients with the help of [https://github.com/brombo Alan  Bromborsky] for which I submitted a PR [https://github.com/sympy/sympy/pull/12020 here].
+
+== Theory ==
+
+There are two ways to implement Multiple coordinate systems in Sympy:
+
+# Coordinate Relations and Làme Coeffecients
+
+# Metric and Christoffel Symbols
+
+=== Coordinate Relations and Làme Coeffecients ===
+
+By storing Coordinate Relations and Làme Coeffecients of the coordinate system with respect to cartesian coordinate system, we can implement calculus operators such as del, cross, divergence, etc. I have used this approach in this PR :<code>Implemented Spherical Coordinate System</code> [https://github.com/sympy/sympy/pull/11133 #11133].
+
+However, the problem with this approach is that we need to convert the vector into cartesian coordinate everytime we apply it to an operator. This can lead to slow API.
+
+To overcome this problem we need to have a coordinate system which is independent of its coordinate system.
+
+
+=== Metric and Christoffel Symbols ===
+
+[https://github.com/brombo Alan  Bromborsky] stated that:
+
+<code>It would be a good idea to restrict yourself to diagonal metric tensors (orthogonal coordinate system) then inverting the metric tensor is simple and the Jacobian matrix is also diagonal.  If you have a metric tensor you would use the Christoffel symbols to calculate the derivatives of the basis vectors.  For a spherical coordinate system (r,theta,phi) the diagonal of metric tensor would be (1,r**2,r**2*sin(theta)**2)</code>
+
+
+== Implementation Details ==
+
+The project can be divided into 3 parts:
+
+#Implementation of classes like Group, GroupElm, FreeGroup, FreeGroupElm, FpGroup, Magmas, Semigroup, FreeSemiGroup, Monoid, FreeMonoid, FreeAbeliangroup, Coset/RightCoset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
+
+#Implementation of algorithms: Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
+
+#Rewriting Systems and Knuth Bendix Completion procedure for strings, Reidemeister-Schreier algorithm.
+
+=== Approach ===
+
+"Bottom up" or "parallel" approach will be used for the implementation of classes of different groups. Like the implementation of <code>FreeGroup</code> and <code>Group</code> classs would not affect other.
+
+We will approach the implementation of groups in a "bottom up" manner instead of trying to find a common API to begin with.
+Kalevi Suominen said:
+    Elements of different types of groups may require quite different methods.
+    Elements of permutation groups are permutations with their own methods.
+    Elements of free groups (perhaps of class FreeGroupElm) are best described
+    as "words" in an alphabet consisting of the generators and their inverses
+    (and possibly other integer powers). Elements of matrix groups again have
+    their own multiplication and inversion. There will be common abstract
+    classes like Group, GroupElm but their contents would remain rather meagre.
+
+1. The construction of fp-groups in terms of generators and relations.
+
+The methods are similar to inverse finite automata in Theory of Computation.
+
+FreeGroup: Class <code>FreeGroup</code> will be used to have create a Free Group. The input API of the FreeGroup will be only either a positive integer or <code>infinity</code>. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API s like <code>FreeGroup( "a", "b" )</code> though that should not be used in SymPy since, it is better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can not actually multiply strings together. For the output:
+
+```
+>>> f = FreeGroup( 4 )
+>>> f
+<free group on the generators [ f0, f1, f2, f3 ]>
+```
+
+There will also be a <code>FreeGroupElm</code> class that will represent elements internally using the data structure as <code>[ ( generator[0] , exp_0 ), ( generator[1] , exp_1 ) .... , ( generator[n-1] , exp_n-1 ) ]</code> will be internal representation of a "word" generated by a <code>FreeGroup</code> (this will be called the "letter represenation of associative words", called sparse representation in Polynomial Rings). Not all the mathematically equal elements are printed in the same way.
+
+* One of the key aspects of our implementation will that since GAP was written at a time when memory was an expensive resource, so some good improvements are possible. Some work regarding the implementation of <code>FreeGroup</code> and <code>FreeGroupElm</code> classes is already done by us(with @jksuom) here https://github.com/sympy/sympy/pull/10350 . Though one change is necessary in that PR: The connection between <code>FreeGroup</code> and <code>FreeGroupElm</code> has to be changed. The situation is similar to that in <code>sympy.polys.rings</code>. The class <code>PolyRing</code> has the attribute <code>dtype</code> that points to the corresponding <code>PolyElement</code> and also methods for constructing such elements. There is no <code>new</code> method in <code>PolyElement</code>.
+
+* <code>Equality</code> of FreeGroups: a definition saying that no two FreeGroup's are equal.
+* Would any finite set of generators as input to <code>FreeGroup</code>? To see for this, let us see this example from GAP:
+
+```
+gap> f := FreeGroup( 2 );;
+gap> g := FreeGroup( 2 );;
+gap> h := Group(f.1, g.1);
+Error
+```
+
+Even this seems reasonable the new group <code>h</code> was made to contain generator of <code>f</code> and <code>g</code> which can not be operated on each other. So the question seems answered.
+
+'''Making factor_group'''
+
+''API'': <code>factor_group( G , relations )</code>
+The method <code>factor_group</code> will be used to make a Factor Group of FpGroup, where relations is a <code>set</code> of elements of group <code>G</code>. This will be similar to way we make <code>FpGroup</code> out of FreeGroup, but here we will be making FpGroup out of FpGroup, by factoring out the relations.
+
+'''Method in FpGroup'''
+
+<code>is_subgroup_fpgroup</code>, <code>is_fpgroup</code>, <code>set_reduced_multiplication</code>, <code>orbit</code>
+
+'''set_reduced_multiplication'''
+
+definition: <code>set_reduced_multiplication( fpgrp )</code>
+This method will be used to automatically reduce the elements of an FpGroup. For every FpGroup there will be a variable "reduce" with default=False which will be used to check whether user wants the elements of concerned group to be reduced automatically. "How the reduction of elements be done?", though this method will do something only if the group is "small" (defined below, what small means here).
+
+'''small group'''
+
+Defined here "what will be the order for small group?". We will have to decide upon a certain definition for groups below certain order to be <code>small</code>, since sometimes we have to restrict upon certain computations.
+
+2. The construction of particular types of quotient groups: abelian quotient, p-quotient, nilpotent quotient and soluble quotient.
+
+=== Free Group ===
+
+=== Words of Free Groups ===
+
+Comparing elements of an FpGroup may run into problems: There exist finitely presented groups for which no algorithm exists (it is known that no such algorithm can exist). Comparison of Elements of Finitely Presented Groups: Two elements of FpGroup are equal if they are equal in the group. Because of the fundamental problems (in algorithm) such a test may take very long and cannot be guaranteed to finish.
+
+Though mathematically Free Group is just a type of Finitely Presented Groups i.e Free Group is a Finitely Presented Group with no relators, i.e <code>R = ∅ </code>.
+But from implementation point of view Finitely Presnted Groups API will look like <code>g = FpGroup( f, r )</code> here <code>f</code> denotes a FreeGroup like <code>f = FreeGroup( 4 )</code> and <code>r</code> being a set of relators used for making the Finitely Presnted Group <code>g</code>.
+
+```
+>>> f = FreeGroup(2)
+>>> g = FpGroup( f, set([f[0]**2, f[1]**3, (f[0]*f[1])**2]) )
+>>> g
+<fp Group on generators>
+>>> f.is_fpgroup   # even the FreeGroup is a Finitely Presented Group
+True
+```
+
+The Group Class: This will be a central class for all groups from which all the objects like mathematical groups, cosets will be derived from.
+
+```
+>>> f = FreeGroup( 2 )
+>>> f.is_Group
+True
+>>> h = LeftCoset(Permutation(1,2), PermutationGroup((1,3,2),(1,4))
+>>> h.is_group
+False
+```
+
+=== Reduced Words ===
+
+Equality checking of any elements of FpGroup? How to do this?
+
+First of all don't go straight into the execution of algorithm, since there are certain mathematical method which can be used to check whether the group has infinite order.
+
+'''Ways to check (for infinite order of group)'''
+
+* If the free group has <code>n</code> generators associated with fpgroup, and the "number of relators < n" then the fpgroup has infinite order.
+
+Algorithms that are used in this regard include: If the FpGroup is known to be of finite order then use the faithful permutation representation by a bounded Todd-Coxeter. If this fails, a Knuth-Bendix is attempted and the words are compared via their normal form.
+
+=== Notation used for checking the equality ===
+
+It can be sort of a debate if we want to use <code>==</code> for checking structural equality or mathematical equality my opinion: We should go with <code>==</code> refering to mathematical equality since checking the structural equality if not much of a use in the case of Groups. Since defining mathematical equality is to be done anyway since that is a fundamental operation in Group Theory. Now if we don not define the mathematical equality using <code>==</code> then other methods like <code>.equals</code> will have to be used that don not seem to be good from the user point of view.
+
+Q1. Why do you want this behavior to work this way? The whole idea behind Basic.__eq__ is that <code>==</code> works as structural (not mathematical) equality, which tends to be the most useful thing when dealing with symbolic objects.
+
+Consider this:
+
+```
+>>> f = FreeGroup( 2 )
+>>> g = FpGroup( f, set([ f[0]**2, f[1]**4, (f[0]*f[1])**6]) )
+>>> g[0]**2*g[1]**4 == g[0]**4              ### 1
+True
+
+>>> (g[0]**2*g[1]**4).equals(g[0]**0)       ### 2
+True
+```
+
+API 1 seems way more intuitive that API 2
+
+Now for equality of <code>FpGroup s</code> since the <code>Groups</code> are abstract objects even if they are constructed from same FreeGroup and relators.
+they should be different the same is true for FreeGroup
+
+Example
+
+```
+>>> f = FreeGroup(2);
+>>> g1 = FpGroup(f, set([f[0]**2, f[1]**3, (f[0]*f[1])**5]))
+>>> g2 = FpGroup(f, set([f[0]**2, f[1]**3, (f[0]*f[1])**5]))
+>>> g1 == g2;
+False
+```
+
+Here though <code>g1</code> and <code>g2</code> have the same <code>FreeGroup</code> and <code>relators</code> from which they are constructed the groups <code>g1</code> and <code>g2</code> are different.
+
+=== Methods and functions ===
+
+* Centralizer
+* Center
+* Associative words: There will be a file named <code>sympy.groups.wordassoc.py</code> which will contain all the methods of associative words like "syllable representation", "shortlex ordering", "Sub Syllables" etc. for computing with it.
+
+These words are used to represent elements of <code>FreeGroup</code>, it will be a sequence of elements of <code>A = X U X^-1</code> (union of generator set and inverse). These words can be multiplied (operated) together.
+
+Examples
+
+```
+>>> f = FreeGroup(2)
+>>> f[0]*f[1]**2*f[1]**-1
+f[0]*f[1]
+```
+
+There will be no relation between words of different family.
+
+```
+>>> g = FreeGroup(2)
+>>> g[0] == f[0]
+False
+```
+
+There are some things which work slow (unknown reason) in GAP. I believe that better implementations are possible in Python. For example
+
+```
+gap> f:=FreeGroup(2)
+gap> f.1^1000;
+f1^1000      # this takes about 4 seconds to complete
+```
+
+'''Group class'''
+
+Implementation idea is from [[this gist|https://gist.github.com/jksuom/65ab555553fe35e31764]] made by Kalevi Suominen. A little similar thing for internal data structure has been in my PR, but i didn't explain in detail.
+
+Groups defined by generators (and relators) are analogous to polynomial rings (and their quotient rings). In SymPy there are three different ways of representing polynomials: general expressions, and then dense and sparse representations. Expressions are convenient to use as they are essentially self-contained. But they are less efficient in computations while the other two are each best for specific purposes.
+
+There could also be three types of representations for elements of groups.
+
+Expressions would belong to a class <code>GroupExpr</code> or <code>GrpExpr</code>. They could be constructed from <code>GrpSym</code>s by means of <code>GrpPow</code> and <code>GrpMul</code> together with <code>GrpUnit</code>. There would also be methods such as <code>GrpInverse</code>.
+
+Moreover, group elements could be represented more efficiently as 'words', i.e., lists or tuples, over an alphabet that consists of (representatives of) generating symbols and their inverses. It seems that there are two practical alphabet implementations that are called 'syllables' and 'letters' in GAP. Syllables are essentially pairs of a symbol and an integer exponent. This allows for representing all positive and negative powers of a generator in addition to the inverse. Letters are just integers indexing the generators. Negative integers denote the inverse generators. Both of these could be implemented in SymPy.
+
+In addition, there are different kinds of 'words' in GAP. When there are less than 128 generators, it is possible to pack a 'letter' into a single byte. However, it should be noted that GAP was conceived in a time when memory was an expensive resource. Since shuffling of bytes in a long word is not very efficient, it might be reasonable to be satisfied with standard Python lists and tuples instead of strings in a SymPy implementation.
+
+Objects of class <code>FreeGroup</code> could be constructed by giving their generators as <code>GrpSym</code>s. In mathematics, two free groups are usually considered equal when they have the same generators. I think that could be so also in SymPy. Representations of elements should not be visible on this level. In fact, it seems that a single group object could allow all three different representations.
+
+A <code>GrpExpr</code> would be considered as denoting an element of a group whenever its <code>GrpSym</code>s are among the generators. The group class would have methods transforming these into the two other representations. In addition, the two dense representations could be transformed into each other.
+
+The dense representations would each belong to their own class. (I have not thought about their names yet.) Methods of these classes would include __mul__, __pow__ and inverse. As attributes they should probably have the group and the representation of unit.
+
+Although the external interface to <code>FreeGroup</code> would not include representations, I think they would probably have to be taken into account in the way the generators are given as arguments. Mathematically, two free groups are considered equal when they have the same generators as sets. As the 'letter' representation obviously demands that the generators can be uniquely indexed, we have to add some order to the generator sets. The easiest way would probably be to just give a sequence of <code>GrpSym</code>s as an argument to <code>FreeGroup</code>. Another possibility could be defining a global order among all <code>GrpSyms</code>s.
+
+The above remarks could be easily extended to non-free groups. They would have two sets of parameters, generator <code>GrpSym</code>s and relator <code>GrpExpr</code>s. The elements of such groups are mathematically sets (called 'cosets'), but they would be represented by suitably chosen representatives.
+
+'''FactorGroup'''
+
+This file will contain the declarations of operations for factor group maps. Containing methods of Homomorphism from one group to another, method <code>CommutatorFactorGrp</code> for computing the FactorGroup <code>G/N</code> for the group <code>G</code>. The <code>FactorGrp(G, N)</code> will have an optional argument <code>strict</code> with "default=False", (similar to the current implementation in PermutationGroup), which will test whether the input <code>N</code> is infact normal in <code>G</code> or not. Method <code>HomomorphismByNrmlSubGrp(G, N)</code> will compute one of the homomorphism from <code>G</code> to a group with kernel <code>N</code>.
+
+'''Printing'''
+
+Printing of Groups can be divided into 3 parts:
+* With almost no information about the group.
+* Group with known generators but not size.
+* Group with known geneators and known size.
+* Groups with infinite size and generators.
+
+Example:
+
+```
+>>> f = FreeGroup(2);
+>>> g = FpGroup(f, set([f[0]**4, f[1]**2, f[0]*f[1]*f[0]*f[1]]))
+>>> g
+<fp group on the generators [ f0, f1 ]>    # normal printing with known generators
+>>> g.order()
+8
+>>> g
+<fp group of order 8 on the generators [ f0, f1 ]>  # normal printing with known size and generators
+```
+
+'''Representing Coset'''
+
+''API'': RightCoset( H, x ) where <code>H</code> is a group and <code>x</code> is an element of a larger group <code>G</code>. There will be methods in this class for operating upon it as a whole, like <code>CosetDecomposition</code>. This is class will represent any general Coset not just for FpGroup. GAP does not have any <code>LeftCoset</code> method.
+
+'''Ordering of elements'''
+Elements of every group will have an order to them "shortlex".
+
+<code>DoubleCoset</code> method will also be created to make a double coset. ''API'': <code>DoubleCoset( U_1, g, U_2 )</code>
+
+=== Work on Magma ===
+
+For Magma make <code>sympy.groups.magma.py</code>. Dealing with <code>Magma</code> can be difficult, since of their possible "non-associative" behavior.
+
+'''Data Structure that can be used'''
+
+Tuples inside tuples. For example to represent: <code>(a*(b*c))*d</code> we can use, <code>((a, (b, c)), d)</code>. This way we can also operate between Magma elements. Using tuples rather than lists could be benficial since tuples are immutable, and more efficient while creating new elements rather than modifying the existing ones.
+
+* Currently even SymPy doesn't support operations between non-associative symbols. [[This paper|http://people.cs.clemson.edu/~dpj/albertstuff/albertpapers/5thH.pdf]] describes computation in non-associative algebra 
+* Return corresponding magma if input of more-specific algebraic structure is given.
+Example
+
+```
+>>> Magma(Permutation(1, 2, 3), Permutation(4, 5, 2))
+PermutationGroup(Permutation(1, 2, 3), Permutation(4, 5, 2))
+```
+
+'''Printing'''
+
+Magmas will have 4 different printings:
+* For a general magma
+* for a magma with generators
+* for a magma-with-one with generators
+* for a magma-with-inverses with generators
+
+=== Work on Semigroups and Monoids ===
+
+'''Monoid'''
+
+For monoid make <code>sympy.groups.monoid.py</code>, for semigroup make <code>sympy.groups.semigrp.py</code>
+
+SemiGroup and Monoids are almost the same (since they are studied together in Semi Group theory). Use <code>MagmaWithOne</code> and <code>IsAssosciative</code>, to check whether it is infact a <code>Monoid</code>. While the same thing in <code>SemiGroup</code> is checked with <code>Magma</code> and <code>IsAssosciative</code> whether it a <code>SemiGroup</code>.
+
+'''SemiGroup'''
+
+<code>class SemiGroup( Basic ):</code>
+''API'': <code>SemiGroup( gens )</code> where <code>gens</code> is a homogeneous list of elements, may be of integers, or permutations, matrices ...
+
+* A subclass of <code>Basic</code>
+* Should we keep a check whether the entered elements are infact "Assosciative" under the operation?
+* <code>SemiGroupByGenerators</code> method of <code>SemiGroup</code> which will do the calling to the <code>SetGensOfMagma</code> (since SemiGroup, Monoids are derived from Magmas with some specifically defined properties).
+* Regarding SemiGroup there will be methods to check its behavior like: <code>IsRegularSemiGroup</code>, <code>IsRegularSemiGrpElm</code>, <code>IsSimpleSemiGrp</code>, <code>IsZeroGrp</code>, <code>IsZeroSimpleSemiGrp</code> etc.
+* The semigroup similar to the groups will have <code>Subsemigroup</code>
+* <code>AsSemiGrp( G )</code> method will try to convert the underlying group <code>G</code> into a SemiGroup, and if the operation fails then TypeError is raised.
+
+```
+>>> s = SemiGrp( [1, 2, 3] )
+>>> s
+<semigroup with 4 generators>
+>>> f = Subsemigroup( s, [1] )
+>>> f
+<semigroup with 1 generator>
+>>> IsSemigroup( f )
+True
+
+```
+
+Similar to the implementation of <code>FreeGroup</code>, the <code>FreeSemiGroup</code> would be created for Free SemiGroup, the caveats of implementation of FreeSemiGroup would not be much different from FreeGroup. Same will be the case with the methods associated with it.
+
+'''FreeMonoid'''
+
+Similar to the FpGroup implementation.
+
+'''FreeSemigroup'''
+
+Similar to the FpGroup implementation.
+
+'''Checking Equality of elements FpSemigroup and FpMonoid'''
+
+A confluent term rewriting system is required to perform this operation of equality checking. The often used algorithm for this is <code>Knuth Bendix Rewriting System</code>, which i will implement.
+
+'''FreeAbeliangroup'''
+
+For constructing Free Abelian Group, its input API same as that of Free Group.
+
+'''Example of FpGroup: [[FibonacciGroup|http://groupprops.subwiki.org/wiki/Fibonacci_group]]'''
+
+```
+class FibonacciGroup(Basic):
+    is_group = True
+    def __new__(cls, *args):
+        if len(args) == 1:
+            r = 2
+            n = args[0]
+        else:
+            r = args[0]
+            n = args[1]
+        f = FreeGroup(n)
+        gens = list([GensOfGrp(f)])   # list Generators of Group
+        # use the definition on relators of FibonacciGrp
+        rels = list(range(n), i-> Product([0..r-1], j-> gens[((i+j-1)mod n)+1])/gens[((i+r-1)mod n)+1])
+        return f / set([rels])
+    
+    def order(self):
+        if self.args[0] == 2:
+            p = self.args[1]
+            if p not in (1, 2, 3, 5, 7):
+                return S.Infinity
+        else:
+            return Order(self)
+
+    ## other methods
+```
+
+'''Finitely Presented Abelian Groups'''
+
+Its implementation will be almost the same as FpGroup, apart from few simplifications in it. Some algorithms of FpGroup can be given a simplifed form here.
+
+=== Coset Enumeration ===
+
+(Detailed treatment of both theoretical and practical aspects of coset enumeration is there in Charles Sims book on computation with finitely presented groups [Sim94])
+
+* Even the simplest versions of coset enumeration seems rather complicated. For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidable algorithm i.e the algorithm terminates only when we know that group <code>G</code> is actually having Finite index under the subgroup <code>H</code>. Though the algorithm may also take large amount time since of relatively "large" group. The FGA package of GAP uses the version called "extended coset enumeration".
+
+* A prominent variation of coset-enumeration is Low-Index algorithm, implement it from cgt-notes (by Alexandar Hulpke).
+
+'''Coset Table (using Todd Coxeter Algorithm)'''
+
+This method will generate Permutation representation of FpGroup <code>G</code> on the cosets of a subgroup <code>H</code>. Though internally this method will call respective method to generate Coset Table.
+
+Input API: CosetTable( G, H, limit=4096000 ) where <code>G</code> is a group and <code>H</code> a subgroup of G, having an optional argument <code>limit</code>. Limit – integer (default: 4096000). The maximal number of cosets before the computation is aborted.
+
+Output: It will return a list of size twice the number of generators of FreeGroup of <code>G</code>(since of A = X U X^-1, i.e containing inverses of generators as well) of Permutations, where each permutation
+Can be used with an alias <code>as_permutation_group</code>
+
+This method will return the coset table of the finitely presented group G on the cosets of the subgroup H. Basically a coset table is the permutation representation of the finitely presented group on the cosets of a subgroup.
+
+* Though this method alone will not be used but other helper methods will also be there. For example to calculate the action of <code>G</code> on the cosets of its subgroup <code>FactorCosetAction</code> method will be used.
+
+* The standard installation of GAP provides methods for Coset Enumeration, instead of seeing the functions in standard installation using the "ACE"(Advanced Coset Enumerator) package for seeing their this implementation is better, since it contains even more of the feature from improving the speed of the algorithm, it is [[available here|http://staffhome.ecm.uwa.edu.au/~00021149/ACE]]
+
+* One of the problems with the suggested API i.e with <code>limit=4096000</code> as an argument is that. For a finite index value with <code>limit = val < 4096000</code> is specified and an error is raised for <code>limit</code> exceeding, then with <code>limit</code> again specified the whole process will start from the beginning, so we will have to think about some SymPy <code>decorator</code> to solve that.
+
+'''Standardize Coset Table'''
+
+The main internal function <code>coset_table_gens_rels</code> will generate the Coset Table with input parameters <code>f_gens</code>, <code>g_rels</code>, <code>standardize_table</code> method using what?? (Can do this using Matrix manipulation or )
+
+=== Rewriting System ===
+
+'''.rewriting_system''' method
+
+The method will return rewriting system corresponding to the FpGroup. It can be used to used to reduce the elements of word (uniquely if it is confluent).
+
+```
+>>> f = FreeGroup(2)
+>>> a = f[0]
+>>> b = f[1]
+>>> G = f / set([a**2, b**3, (a*b*a**-1)**3, b*a*b*a])
+>>> k = G.rewriting_system()
+>>> k
+Rewriting system of Finitely presented group < a, b | a**2, b**3, a*b**3*a**-1, (b*a)**2 >
+with rules: a**2    --->    1; b**3    --->    1; (b*a)**2    --->    1; a*b**3*a**-1    --->    1
+
+>>> G([1, 1, 2, 2, 2])
+a**2*b**3
+>>> k.reduce(G([1, 1, 2, 2, 2]))
+1
+>>> k.reduce(G([2, 2, 1]))
+b**2*a
+>>> k.make_confluent()
+>>> k.reduce(G([2, 2, 1]))
+a*b
+```
+
+=== Knuth Bendix === (Mentioned in 52.6 in GAP manual)
+
+Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations. This algorithm is somewhat similar to Buchbergers algorithm for computing Gröbner bases, which has already been implemented in SymPy.
+
+=== Reidemeister-Schreier Algorithm ===
+
+The reduced Reidemeister-Schreier algorithm is used to compute a presentation of a subgroup of an FpGroup. The implementation by Havas of the Reidemeister-Schreier algorithm for computing and simplifying a presentation of a subgroup of finite index in a finitely presented group.
+
+Steps involved in setting up Reidemeister Algorithm:
+
+* Set up Coset Table: Given <code>G = <g_1, g_2, ... , g_n | R_1 = R_2 = ... = R_m = e></code> with <code>H = <h_1, h_2, ... , h_p></code> the coset table of <code>H</code> in <code>G</code> using Todd-Coxeter Algorithm.
+* Compute Coset Representative:
+* Computer Schreier Generators
+* Computer Reidemeister Relators
+* Eliminate redundant generator
+* Simplify the presentation: There are various techniques for simplification.
+
+This algorithm will be implemented using link [7] in references.
+
+'''Reidemeister-Schreier Abelianised:'''
+For abelian subgroups of a group, it is better to perform another version of the algorithm abelianize, in which each relator is abelianized at each stage of the computation, and this greatly simplifies the ensuing presentation.
+
+== Testing ==
+
+The GAP software provides powerful tools for analyzing groups, so it would not be very hard to verify the correctness of the code with some fairly sophisticated examples. Also documentation of Magma can be helpful in seeing the functionality.
+
+== Proposed Timeline ==
+
+Community Bonding Period (22 April - 22 May). My vacations will start from 9th May. The important thing to will be to learn more about the Todd Coxeter Algorithm, since there are also improved versions of algorithm (specifically for computing purposes), notably the addition of classical strategies of V. Felsch and HLT (Haselgrove, Leech and Trotter).
+
+=== Week 1, 2 (May 23rd - June 6th) ===
+
+* First complete the [[Pull Request on FreeGroup|https://github.com/sympy/sympy/pull/10350]], by taking into consideration some of the discussions in the private channel https://gitter.im/gxyd/group_theory_implementation . It includes things like changing the connection between <code>FreeGroup</code> and <code>FreeGroupElm</code> classes by something similar to the relation between <code>Poly</code> and <code>PolyElement</code> in <code>sympy.polys.rings</code>.
+* Though it would not take much time implementing these remaining methods, in this period we would also forsee what notations should be used. Since the rest of whole implementation of all different representations of Groups would ultimately depend upon this. It would be good be good to get a consensus from the community for the different notations used in user API in this period.
+
+=== Week 3, 4 (June 6th - 20th) ===
+
+* Implement <code>Magmas</code>, <code>FreeMagma</code>, <code>SemiGroup</code>, <code>FreeSemiGroup</code>, <code>Monoid</code>, <code>FreeMonoid</code>.
+
+=== Week 5, 6, 7, 8, 9 (June 20th - July 25th) ===
+
+* The implementation of Todd-Coxeter would be a major task and a good basis for other operations. Probably that could be a large part of a GSoC job, since a large number of methods would depend upon it, this will the most tricky and interesting part of GSoC period as well.
+* Implement the low-index algorithm of Coset-Enumeration.
+* Testing will be done in this period, majorly with the use of GAP software.
+* Merge the PR of Group, FreeGroup, FpGroup.
+* Implement Tietze Transformation (it can be time defying to include it)
+
+=== Week 10, 11, 12, 13 (July 25th - August 23rd) ===
+
+* Implement Rewriting Systems.
+* Knuth Bendix Rewriting System for checking the equality of elements of FreeSemiGroup, FreeMonoid, FpGroup and related algebraic structures.
+* Implement Reidemesteir Schreier method using the paper http://staff.itee.uq.edu.au/havas/1974h.pdf by George Havas.
+* Complete any task if remaining.
+* Removing Bugs
+
+== How do i fit in? ==
+
+I have been working with SymPy for quite sometime now (almost a year now). I am very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using I N Herstien), with an ongoing course in Theory of Computation. Also after that i started reading the "Rotman JJ" book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the [[PRs for FpGroup|https://github.com/sympy/sympy/pull/10350]] in SymPy though it has not been merged since i could not get enough time during my ongoing college semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
+
+I am now also familiar with the working of GAP software, using it for more than 4 months now, i have asked quite a few questions about its source code on its mailing list.
+Though there may be some loose ends since it may be hard to explain the ideas in my proposal without getting too deeply involved in the implementation, since getting very strictly to the point of implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
+
+== Notes ==
+
+I have got no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but i will still be able to contribute full time since there will be no exams or tests. After contributing to SymPy till now, i feel like i should take up one module and be responsible for the future developments (like done in GAP, they have authors listed in top of modules), so i will chose module of Group Theory. So i "will" stick around for quite sometime even after the summer ends.
+
+I think this project will be a great boon in Group Theory implementation. I have developed this proposal in consultation with my mentors. I have had discussions with Kalevi Suominen, Aaron Meurer, Harsh Gupta.
+
+= Relevant Discussions and References =
+
+1. [[Google Group Dicsussion with Alan  Bromborsky |https://groups.google.com/d/topic/sympy/1rLwAMue_QQ/discussion]]
+
+2. [[Notes on Coordinate Transformations |https://www.google.co.in/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&ved=0ahUKEwi7pbLRt4zSAhXFQY8KHTnSB4QQFggbMAA&url=http%3A%2F%2Fwww.springer.com%2Fcda%2Fcontent%2Fdocument%2Fcda_downloaddocument%2F9789400777989-c2.pdf%3FSGWID%3D0-0-45-1439019-p175484885&usg=AFQjCNF9iucwlpgvSwzDz1GavCKAfcE7mg&sig2=ldYSqXx4nOBqoFPba8pkLw]]
+
+3. [[2016 Google Groups Lukas Zorich Discussion|https://groups.google.com/d/topic/sympy/Ao0b9TmLO04/discussion]]
