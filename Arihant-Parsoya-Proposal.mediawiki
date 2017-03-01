@@ -60,6 +60,12 @@ Here is list of all of my contributions in chronological order:
 * ('''Merged''') <code>Enabled commutative property for MatrixElement</code> [https://github.com/sympy/sympy/pull/ #11084]
 * ('''Merged''') <code>imported missing Poly function in trigsimp.py file </code> [https://github.com/sympy/sympy/pull/11067 #11067]
 
+
+== Contribution to Symengine ==
+
+* ('''Merged''') <code>Improved sec(x) and csc(x) functions for x = 0 case</code> [https://github.com/symengine/symengine/pull/1020 #1020]
+* ('''Merged''') <code>Moving clang-format back to main tests</code> [https://github.com/symengine/symengine/pull/1004 #1004]
+
 == Issues Reported ==
 
 * ('''Closed''') <code>Unable to solve heaviside equations</code> [https://github.com/sympy/sympy/issues/11216 #11216]
