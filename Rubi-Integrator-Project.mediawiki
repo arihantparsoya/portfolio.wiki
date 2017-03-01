@@ -65,17 +65,10 @@ Here is list of all of my contributions in chronological order:
 * ('''Merged''') <code>Improved sec(x) and csc(x) functions for x = 0 case</code> [https://github.com/symengine/symengine/pull/1020 #1020]
 * ('''Merged''') <code>Moving clang-format back to main tests</code> [https://github.com/symengine/symengine/pull/1004 #1004]
 
-
 == Issues Reported ==
 
 * ('''Closed''') <code>Unable to solve heaviside equations</code> [https://github.com/sympy/sympy/issues/11216 #11216]
 * ('''Closed''') <code>Set range of a Symbol</code> [https://github.com/sympy/sympy/issues/11217 #11217]
-
-
-== Relevant Pull Requests ==
-
-* ('''Open''') <code>Implemented Spherical Coordinate System</code> [https://github.com/sympy/sympy/pull/11133 #11133]
-* ('''Open''') <code>[WIP] Multiple Coordinate System</code> [https://github.com/sympy/sympy/pull/12020 #12020]
 
 = The Project =
 
