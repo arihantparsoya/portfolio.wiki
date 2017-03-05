@@ -135,11 +135,7 @@ Pattern Matching Functions in Mathematica are:
 
 === manualintegrate Vs Rubi ===
 
-
-
-
-
-
+manualintegrate also provides functionality to solve Integration using rules. However, the number of rules that are implemented and are implemented in full generality. Rubi intergrator will be able to <code>match</code> each expression to a thousands specific rule using decision tree in O(log(n)) time.
 
 
 
