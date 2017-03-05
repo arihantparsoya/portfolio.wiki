@@ -133,6 +133,7 @@ Pattern Matching Functions in Mathematica are:
 # Delete Cases
 
 
+=== manualintegrate Vs Rubi ===
 
 
 
