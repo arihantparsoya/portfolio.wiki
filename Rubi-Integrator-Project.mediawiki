@@ -69,6 +69,7 @@ Here is list of all of my contributions in chronological order:
 
 * ('''Closed''') <code>Unable to solve heaviside equations</code> [https://github.com/sympy/sympy/issues/11216 #11216]
 * ('''Closed''') <code>Set range of a Symbol</code> [https://github.com/sympy/sympy/issues/11217 #11217]
+* ('''Open''') <code>manualintegrate doesn't check domain of variables</code> [https://github.com/sympy/sympy/issues/12251 #12251]
 
 = Project = 
 
