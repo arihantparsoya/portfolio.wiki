@@ -33,7 +33,7 @@ I have contributed to several data visualization projects with latest one being 
 I started contributing to SymPy in May 2015. I already had some exposure to open source since I was contributing to [https://github.com/processing/p5.js P5.js] previously. Due to lack of feedback from P5.js community, I decided to stop working for P5.js. As I submitted my first PR to SymPy, the community was very encouraging and then I realised that being a part of SymPy community is one of the best opportunity I can get to improve myself as programmer and solve real world problems.
 
 Here is list of all of my contributions in chronological order:
-
+* ('''Merged''') <code>Improved manual integrate for manualintegrate(x**y, x)</code> [https://github.com/sympy/sympy/pull/12253 #12253]
 * ('''Merged''') <code>Updated expr.coeff() doctstring</code> [https://github.com/sympy/sympy/pull/12201 #12201]
 * ('''Merged''') <code>Empty intersection returns UniversalSet</code> [https://github.com/sympy/sympy/pull/12183 #12183]
 * ('''Merged''') <code>Implemented recursive calling of evalf() function</code> [https://github.com/sympy/sympy/pull/12096 #12096]
