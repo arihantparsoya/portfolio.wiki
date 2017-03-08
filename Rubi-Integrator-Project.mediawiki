@@ -89,9 +89,57 @@ Mathematics is pretty close to me and that's why it's CSymPy that I choose to wo
 
 == Summary of Discussions == 
 
- # here goes the summary 
+[[Ondřej Čertík|https://github.com/certik]] has previusly [[worked|https://github.com/sympy/sympy/pull/8036]] which partially implements trigonometric rules for Rubi Integrator using if/then/else decision tree. Much of my ideas are inspired from his work.
+
+My intention is to implement Rubi Integrator in SymPy which includes doing the following: 
+
+# Implement rule based integration rules in SymPy.
+# Implement ways to automatically generate decision tree based on the rules.
+# Writing and generating documentation of rules.
+# Tools that check consistency of the rules.
+# Measuring the speed of module after each module is implemented.
 
 == The Plan ==
+
+=== Integrand Classification ===
+
+Classification of integrand includes identifying the type of integrand. The integrand needs to be classified into the following categories(based on the classification of rules in Rubi website):
+
+# <code>Algebraic</code>
+# <code>Exponential</code>
+# <code>Logarithmic</code>
+# <code>Trigonometric</code>
+# <code>Inverse Trigonometric</code>
+# <code>Hyperbolic</code>
+# <code>Inverse Hyperbolic</code>
+# <code>Special Functions </code>
+# <code>Miscellaneous</code>
+
+Pattern matching is required to map the integrand to its function where the rules are implemented.
+
+'''Returning Piecewise function'''
+
+In some situations, the rules implemented may not match the expression exactly due to insuffecient conditions given in the expression. In these cases, the function should return a <code>Piecewise</code> function whenever possible. For example SymPy returns:
+
+``` python
+>>> integrate(x**y, x)
+⎧log(x)  for y = -1
+⎪                  
+⎪ y + 1            
+⎨x                 
+⎪──────  otherwise 
+⎪y + 1             
+⎩                  
+```
+Similar behaviour is expected from <code>rubi_integrator()</code>. 
+
+
+Pattern Matching in SymPy 
+
+Function whould be able to handle the following
+
+side plan
+
 
 # Implement Rubi 4.9 pattern matching in SymPy for some subsets of integrals.
 # Implement compiler for these patterns. If/then/else decsion tree.
@@ -151,6 +199,13 @@ It is important to implement <code>Algebraic</code> module first as many rules i
 # <code>Special Functions </code>
 # <code>Miscellaneous</code>
 
+API for the classifier function will be similar to this:
+``` python
+>>> rubi_expression_classifier((1+sin(x))**3)
+sin
+```
+
+
 '''Converting Mathematica Rules to SymPy''' 
 
 In order to convert thousands the rules from mathematica syntax to sympy syntax, we need to implement many utility functions which are written in mathematica. For 
@@ -184,6 +239,7 @@ I think this project will be a great boon in Group Theory implementation. I have
 
 = Relevant Discussions and References =
 
+# [[Ondřej Čertík's PR on Rubi #8036 |https://github.com/sympy/sympy/pull/8036]]
 # Github issues on Rubi integrator [[#12233|https://github.com/sympy/sympy/issues/12233]], [[#7749|https://github.com/sympy/sympy/issues/7749]]
 # [[Francesco Bonazzi's PR on Sort key for rule pattern dispatch|https://github.com/sympy/sympy/pull/8055]]
 # [[Proposal for a new pattern matching by Francesco Bonazzi's|https://github.com/sympy/sympy/wiki/Proposal-for-a-new-pattern-matching]]
