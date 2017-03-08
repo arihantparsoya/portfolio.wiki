@@ -12,7 +12,7 @@ email: parsoyaarihant@gmail.com
 
 github username: [https://github.com/parsoyaarihant parsoyaarihant]
 
-Blog: https://parsoyaarihant.github.io/
+Blog: https://parsoyaarihant.github.io/blog
 
 Time Zone: IST (UTC +5:30)
 
@@ -137,12 +137,30 @@ Pattern Matching Functions in Mathematica are:
 
 manualintegrate also provides functionality to solve Integration using rules. However, the rules implemented are very less in number and are implemented in full generality. Rubi intergrator will be able to <code>match</code> each expression to a specific rule by searching decision tree in O(log(n)) time.
 
-
 == Implementation Details == 
 
-# Utility Functions: 
+It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebric functions(while using substitution techniques). I plan to implement rules in the order stated in the [[Rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
 
-In order to convert all the rules from mathematica syntax to sympy syntax, we need to implement many utility functions which are written in mathematica. I plan to implement utility function depending on the expression type. For example the first expression type is <code>Algebric</code>, I will implement utility function during 
+# <code>Algebraic</code>
+# <code>Exponential</code>
+# <code>Logarithmic</code>
+# <code>Trigonometric</code>
+# <code>Inverse Trigonometric</code>
+# <code>Hyperbolic</code>
+# <code>Inverse Hyperbolic</code>
+# <code>Special Functions </code>
+# <code>Miscellaneous</code>
+
+'''Converting Mathematica Rules to SymPy''' 
+
+In order to convert thousands the rules from mathematica syntax to sympy syntax, we need to implement many utility functions which are written in mathematica. For 
+
+<code>
+def here(asdf):
+    asdfajsdf
+</code>
+
+
 
 
 
