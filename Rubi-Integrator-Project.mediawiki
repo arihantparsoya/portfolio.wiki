@@ -249,3 +249,4 @@ I think this project will be a great boon in Group Theory implementation. I have
 # [[Patter Matching Functions in Mathematica | http://reference.wolfram.com/language/guide/PatternMatchingFunctions.html]]
 # [[Rules and Patterns in Mathematica|http://reference.wolfram.com/language/guide/RulesAndPatterns.html]]
 # [[Rete Algorithm | https://en.wikipedia.org/wiki/Rete_algorithm]]
+# [[Pythons Guide for Documentation|https://docs.python.org/devguide/documenting.html]]
