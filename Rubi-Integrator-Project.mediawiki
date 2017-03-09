@@ -69,7 +69,7 @@ Here is list of all of my contributions in chronological order:
 
 * ('''Closed''') <code>Unable to solve heaviside equations</code> [https://github.com/sympy/sympy/issues/11216 #11216]
 * ('''Closed''') <code>Set range of a Symbol</code> [https://github.com/sympy/sympy/issues/11217 #11217]
-* ('''Open''') <code>manualintegrate doesn't check domain of variables</code> [https://github.com/sympy/sympy/issues/12251 #12251]
+* ('''Closed''') <code>manualintegrate doesn't check domain of variables</code> [https://github.com/sympy/sympy/issues/12251 #12251]
 
 = Project = 
 
@@ -89,7 +89,7 @@ Mathematics is pretty close to me and that's why it's CSymPy that I choose to wo
 
 == Summary of Discussions == 
 
-[[Ondřej Čertík|https://github.com/certik]] has previusly [[worked|https://github.com/sympy/sympy/pull/8036]] which partially implements trigonometric rules for Rubi Integrator using if/then/else decision tree. Much of my ideas are inspired from his work.
+[[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] which partially implements trigonometric rules for Rubi Integrator using if/then/else decision tree. Much of my ideas are inspired from his work.
 
 My intention is to implement Rubi Integrator in SymPy which includes doing the following: 
 
@@ -100,6 +100,17 @@ My intention is to implement Rubi Integrator in SymPy which includes doing the f
 # Measuring the speed of module after each module is implemented.
 
 == The Plan ==
+
+
+=== manualintegrate and Rubi Integrator ===
+
+<code>manualintegrate()</code>in SymPy also relies on rule based technique of integration. However the number of rules implemented are very less and are implemented in full generality. It also has functionality to return the steps and rules involved in solving the integration.
+```python
+>>> print(repr(integral_steps((x**2 + 3)**2 , x)))
+RewriteRule(rewritten=x**4 + 6*x**2 + 9, substep=AddRule(substeps=[PowerRule(base=x, exp=4, context=x**4, symbol=x), ConstantTimesRule(constant=6, other=x**2, substep=PowerRule(base=x, exp=2, context=x**2, symbol=x), context=6*x**2, symbol=x), ConstantRule(constant=9, context=9, symbol=x)], context=x**4 + 6*x**2 + 9, symbol=x), context=(x**2 + 3)**2, symbol=x)
+```
+
+Implementing <code>rubi_integrate()</code> will be different from manualintegrate() but it needs to be [[merged|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] with <code>manualintegrate()</code>, I will discuss implementation details in later sections. 
 
 === Integrand Classification ===
 
@@ -116,10 +127,24 @@ Classification of integrand includes identifying the type of integrand. The inte
 # <code>Miscellaneous</code>
 
 Pattern matching is required to map the integrand to its function where the rules are implemented.
+``` python
+>>> rubi_expression_classifier((1+sin(x))**3)
+sin
+```
 
-'''Returning Piecewise function'''
+=== Utility Functions ===
 
-In some situations, the rules implemented may not match the expression exactly due to insuffecient conditions given in the expression. In these cases, the function should return a <code>Piecewise</code> function whenever possible. For example SymPy returns:
+Utility functions are required to facilitate integration methods to check conditions or use other integration technique. For example(written in mathematica): 
+``` mathematica
+Int[1/(a_+b_.*x_+c_.*x_^2),x_Symbol] :=
+  -2*Subst[Int[1/Simp[b^2-4*a*c-x^2,x],x],x,b+2*c*x] /;
+FreeQ[{a,b,c},x] && NonzeroQ[b^2-4*a*c]
+```
+Require using <code>Subs[Int[],var,subs], NonzeroQ[exp]</code> functions to solve the equation. There are may other functions that needs to be implemented in order to import rules from mathematica. I will implement these functions parallelly while implementing the rules.
+
+=== Piecewise function ===
+
+Current <code>integrate()</code>in SymPy is smart enough to return the answer in <code>Piecewise</code> function when necessary conditions are unknown to integrate the expression. In some situations, the rules implemented may not match the expression exactly due to insuffecient conditions given in the expression. In these cases, the function should return a <code>Piecewise</code> function whenever possible. For example SymPy returns:
 
 ``` python
 >>> integrate(x**y, x)
@@ -129,13 +154,47 @@ In some situations, the rules implemented may not match the expression exactly d
 ⎨x                 
 ⎪──────  otherwise 
 ⎪y + 1             
-⎩                  
+⎩         
+>>> integrate(cos(x*y),x)
+⎧   x      for y = 0
+⎪                   
+⎨sin(x⋅y)           
+⎪────────  otherwise
+⎩   y            
 ```
-Similar behaviour is expected from <code>rubi_integrator()</code>. 
+This behaviour is handled by <code>heurisch_wrapper()</code> in heurisch integration algorithm which finds the poles of the function and re-evaluates the integration at the poles. However, this approach require calling the <code>integrate</code> function multiple times and it is best to check the validity of each expression in the rule itself. Aaron [[said|https://github.com/sympy/sympy/pull/12253#issuecomment-284266656]]:
+```
+So even though it requires a check in each rule, I think it's better to do it that way. 
+It's also more efficient because we aren't calling solve(), and we aren't even calling integrate() again, 
+which would have to run through the whole algorithm (even manualintegrate would have 
+to do the pattern matching again). Here we just return the full thing in one step. 
+In a more complicated case we may still need to call to integrate() or a specific rule.
+```
+
+Similar behaviour is expected from <code>rubi_integrate()</code>. 
+
+=== Testing ===
 
 
-Pattern Matching in SymPy 
 
+=== Documentation ===
+
+'''LaTeX documentation in PDF'''
+
+Documenting each rule in SymPy will be very painful while implmenenting and can be prone to errors. I am planning to write code which can implement automatic documentation in latex. The program will automatically be able to sort the rules in the order they are implemented in the function along with the conditions implied on it. It is viable since the code for decision tree is implemented in increasing complexity of the rules.
+
+'''Sphinx Documentation'''
+
+
+=== Pattern Matching ===
+
+=== Speed ===
+
+Measuring speed
+
+<write after Aarons reply>
+
+=== None === 
 Function whould be able to handle the following
 
 side plan
@@ -179,11 +238,6 @@ Pattern Matching Functions in Mathematica are:
 # Position
 # Replace All
 # Delete Cases
-
-
-=== manualintegrate and Rubi ===
-
-manualintegrate also provides functionality to solve Integration using rules. However, the rules implemented are very less in number and are implemented in full generality. Rubi intergrator will be able to <code>match</code> each expression to a specific rule by searching decision tree in O(log(n)) time.
 
 == Implementation Details == 
 
@@ -233,9 +287,10 @@ Though there may be some loose ends since it may be hard to explain the ideas in
 
 == Notes ==
 
-I have got no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but i will still be able to contribute full time since there will be no exams or tests. After contributing to SymPy till now, i feel like i should take up one module and be responsible for the future developments (like done in GAP, they have authors listed in top of modules), so i will chose module of Group Theory. So i "will" stick around for quite sometime even after the summer ends.
+I don't have any commitments during summer and I want to work 50-60 hours in a week. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will major have exams till mid September, hence I will still be able to contribute around 30 hours in a week. 
 
-I think this project will be a great boon in Group Theory implementation. I have developed this proposal in consultation with my mentors. I have had discussions with Kalevi Suominen, Aaron Meurer, Harsh Gupta.
+The work done in this project will form a base for future rubi based projects such as solvers, matrix algebra, etc. I `will` still be closely involved with development of those ideas and fixing any issues and bugs found in this module. It will be interesting to see how the project turns out in the end.
+I believe that this project will be a huge boost for integration module as well as rubi based projects. I have developed this proposal with consultation with my mentors Ondřej Čertík, Aaron Meurer, Sumith Kulal and Srajan Garg.
 
 = Relevant Discussions and References =
 
