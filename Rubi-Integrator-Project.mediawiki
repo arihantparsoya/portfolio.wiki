@@ -18,7 +18,7 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Atom as my primary text editor. I perfer Atom more than other editors because of its easily personalizable workflow. Atom helps me to add packages which help to improve my programming and reduce errors seamlessly. I have been programming for 2 years now, I am proficient in Python, C++ and JavaScript. I am interested in both design and programming hence my main areas of work are Data Visualization and Human Computer Interaction. I want to help other people to solve problems using SymPy easily by making making integration faster and easier to use. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
+Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. I want to help other people to solve problems using SymPy easily by making making integration faster and easier to use. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
 
 I know Git as I have been using it for over a year now to contribute towards SymPy and other projects.
 
@@ -26,7 +26,7 @@ I know Git as I have been using it for over a year now to contribute towards Sym
 
 I have been programming in Python since past 2 years and have greatly improved my knowledge from when I began. I mostly use Python in data analysis for my data visualization projects. Python has powerful libraries and good documentation which help any newbie quickly implement his ideas. I began using SymPy around 1 year ago to recheck my calculations and solve problems which would take long time doing by hand. This helped to improve my productivity in learning courses. I used <code>Singularity Functions</code> extensively while I was taking Solid Mechanics course. Singularity functions are helpful because it gave all the relevant things I needed(such as slope, deviation, etc).
 
-I have contributed to several data visualization projects with latest one being [[Accidents by un-natural causes in Indian States|https://info-design-lab.github.io/accident/]]. I like building new stuff and tinkering with new ideas. I created things like scrumtracker, open source gaming website, etc. I also participate in coding hackathons very frequently(my team secured 3rd place in Kandy.io).
+I like building new stuff and tinkering with new ideas. I created things like scrumtracker, open source gaming website, etc. I also participate in coding hackathons very frequently(my team secured 3rd place in Kandy.io).
 
 = Contributions =
 
