@@ -18,9 +18,9 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. I want to help other people to solve problems using SymPy easily by making making integration faster and easier to use. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API.
+Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. I want to help other people to solve problems using SymPy easily by making making integration faster and easier to use. I started using Python when I was working on a project related to image procesing using openCV. I like Python for its user intuitive API and large community and documentation which is always ready to help when needed.
 
-I know Git as I have been using it for over a year now to contribute towards SymPy and other projects.
+I know Git as I have been using it for over a year now to contribute towards SymPy and other programming projects.
 
 == Programming Experience ==
 
@@ -287,9 +287,9 @@ Though there may be some loose ends since it may be hard to explain the ideas in
 
 == Notes ==
 
-I don't have any commitments during summer and I want to work 50-60 hours in a week. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will major have exams till mid September, hence I will still be able to contribute around 30 hours in a week. 
+I don't have any commitments during summer and I want to work 50-60 hours in a week. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will not major have exams till mid September, hence I will still be able to contribute around 30 hours in a week during college. 
 
-The work done in this project will form a base for future rubi based projects such as solvers, matrix algebra, etc. I `will` still be closely involved with development of those ideas and fixing any issues and bugs found in this module. It will be interesting to see how the project turns out in the end.
+The work done in this project will form a platform for future rubi based projects such as solvers, matrix algebra, etc. I `will` still be closely involved with development of those ideas and fixing any issues and bugs found in this module. It will be interesting to see how the project turns out in the end.
 I believe that this project will be a huge boost for integration module as well as rubi based projects. I have developed this proposal with consultation with my mentors Ondřej Čertík, Aaron Meurer, Sumith Kulal and Srajan Garg.
 
 = Relevant Discussions and References =
