@@ -71,22 +71,6 @@ Here is list of all of my contributions in chronological order:
 * ('''Closed''') <code>Set range of a Symbol</code> [https://github.com/sympy/sympy/issues/11217 #11217]
 * ('''Closed''') <code>manualintegrate doesn't check domain of variables</code> [https://github.com/sympy/sympy/issues/12251 #12251]
 
-= Project = 
-
-Sympy has a good integration module which uses powerful algorithms such as Risch and Meijer G-Function algorithm. However there can be some issues such as:
-
-# The form of the result may not be as silmplified as that in a well-researched table.
-# Speed of algorithms can be very slow for some integrations.
-
-Using Rule-based Integration(Rubi), we can solve the above stated problems by trying rules first and turn to general purpose algorithms only if no rules apply. This frees developers of algorithms from having to worry about the annoying and trivial problems and the special cases, and instead focus on the genuinely hard and interesting problems.
-
-Rubi solves integration efficiently using procedures for computing the form of indefinite or definite integrals by including in the system the mass of integrals that have been tabulated during the last two centuries.
-
-== Why this project? ==
-
-Many a time it happens in physics and mathematics that once a problem is solved you get a lot of insights of the problem when it solved generally(symbolically) than when you solve it numerically given the initial data. This is one of the reasons why symbolic computation interests me.
-Mathematics is pretty close to me and that's why it's CSymPy that I choose to work under. The discussion about algorithms, methods, benchmarks, speed, etc. that happen in the community is really engaging and enriching. With this project, introduction of new modules in CSymPy will allow it to explore new possiblities of CAS speeds and also at the same time being compatible as a optional fast SymPy core.
-
 == Summary of Discussions == 
 
 [[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] which partially implements trigonometric rules for Rubi Integrator using if/then/else decision tree. Much of my ideas are inspired from his work.
@@ -277,20 +261,6 @@ sin
 '''Converting Mathematica Rules to SymPy''' 
 
 In order to convert thousands the rules from mathematica syntax to sympy syntax, we need to implement many utility functions which are written in mathematica. For 
-
-<code>
-def here(asdf):
-    asdfajsdf
-</code>
-
-
-
-
-
-
-
-
-
 
 == How do i fit in? ==
 
