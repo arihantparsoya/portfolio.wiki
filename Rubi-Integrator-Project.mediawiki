@@ -96,7 +96,7 @@ RewriteRule(rewritten=x**4 + 6*x**2 + 9, substep=AddRule(substeps=[PowerRule(bas
 
 Implementing <code>rubi_integrate()</code> will be different from manualintegrate() but it needs to be [[merged|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] with <code>manualintegrate()</code>, I will discuss implementation details in later sections. 
 
-=== Integrand Classification ===
+=== Pattern Matching and Integrand Classification ===
 
 Classification of integrand includes identifying the type of integrand. The integrand needs to be classified into the following categories(based on the classification of rules in Rubi website):
 
