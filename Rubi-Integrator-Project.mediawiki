@@ -142,6 +142,20 @@ FreeQ[{a,b,c},x] && NonzeroQ[b^2-4*a*c]
 ```
 Require using <code>Subs[Int[],var,subs], NonzeroQ[exp]</code> functions to solve the equation. There are many other functions that needs to be implemented in order to make implementation of rules easier. I will use rules implemented in mathematica as reference to implement these functions. I will implement these functions parallelly while implementing the rules.
 
+''' Simplifiction '''
+
+It is possible that pattern matching doesnt match the expression properly eventhough rules are available to integrate it. Sometimes, the expression might not be in just the right form to apply pattern matching on it. For Example:
+
+``` python
+>>> expr = 5 * exp(4*(4 + x))
+>>> pattern = a * exp(b*(c + x))
+>>> expr.match(pattern)
+>>> print(expr.match(pattern))
+None         
+```
+
+This happens because <code>expr</code> automatically simplifies to <code>5*exp(4*x + 16)</code>, we need to convert it into standard form in order to match the pattern correctly. This is handled using <code>SimplifyIntegrand</code> in Mathematica. We will need to use similar function in order to make the integrand in standard form which can be easily be matched by <code>.match()</code> function.
+
 === Piecewise function ===
 
 Current <code>integrate()</code>in SymPy is smart enough to return the answer in <code>Piecewise</code> function when necessary conditions are unknown to integrate the expression. In some situations, the rules implemented may not match the expression exactly due to insuffecient conditions given in the expression. In these cases, the function should return a <code>Piecewise</code> function whenever possible. For example SymPy returns:
