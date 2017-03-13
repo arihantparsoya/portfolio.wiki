@@ -282,7 +282,7 @@ def rubi_integrator(expr, var, showSteps=False, showRules=False, exprtype=None, 
         return expr*var
 
     if exprtype:
-        return function_map[exprtype](expr, var, showSteps, showRules)
+        return function_map[exprtype](expr, var)
 
     #classify function based on decision trees implemented
     func = set([sin, cos, tan])
@@ -290,9 +290,9 @@ def rubi_integrator(expr, var, showSteps=False, showRules=False, exprtype=None, 
     #classificaiton of expression
     for i in func:
         if expr.has(i) & Or(*[not expr.has(j) for j in func - {i}]):
-            return function_map[i.__name__](expr, var, showSteps, showRules)
+            return function_map[i.__name__](expr, var)
 
-    return rubi_integrate_rational(expr,var, showSteps, showRules)
+    return rubi_integrate_rational(expr,var)
 ```
 
 Dictionary variable <code>function_map</code> stores the name of function for each expression type. This allows us to pass hints to the integrator. <code>showSteps</code>is used to show evaluated integral after each rule is applied. <code>showRules</code> is used to show which rule was used during integration.
@@ -308,15 +308,15 @@ d = Wild('d', exclude=[x])
 n = Wild('n', exclude=[x])
 m = Wild('m', exclude=[x])
 
-def rubi_integrate_sin(expr, var, showSteps, showRules):
+def rubi_integrate_sin(expr, var):
     #((a*sin(e + f*x))**m)*(b*cos(e + f*x)**n)
     if expr.match(((a*sin(e + f*x))**m)*(b*cos(e + f*x)**n)):
         cns = expr.match(((a*sin(e + f*x))**m)*(b*cos(e + f*x)**n))
-        return intcossin1(cns[a],cns[b],cns[e],cns[m],cns[n],var, showSteps, showRules)
+        return intcossin1(cns[a],cns[b],cns[e],cns[m],cns[n],var)
     #(a + b*sin(c + d*x))**n
     else expr.match((a + b*sin(c + d*x))**n):
         cns = expr.match((a + b*sin(c + d*x))**n)
-        return intsin1(cns[a], cns[b], cns[c], cns[d], cns[n], showSteps, showRules)
+        return intsin1(cns[a], cns[b], cns[c], cns[d], cns[n])
     ...
 
 ```
@@ -325,7 +325,7 @@ def rubi_integrate_sin(expr, var, showSteps, showRules):
 Rubi integrator has ~10,000 rules which needs to be implemented in python. To enhance my productivity, I am working on generating rules in python by parsing rules [[written|http://www.apmaths.uwo.ca/%7Earich/DownloadRubi.html]] in Mathematica. It should be fairly easy to create decision tree for a subset of integrals. There was also dicussion about returning <code>Piecewise</code> function when there are insuffecient conditions about the constants in the function. This can be handled by returning a <code>Piecewise</code> function in the end of conditional statements. Example:
 
 ``` python
-def intsin1(a,b,c,d,n, showSteps, showRules):
+def intsin1(a,b,c,d,n,var):
     '''
     Function which integrates integrands of type:
         (a + b*sin(c + d*x))**n
