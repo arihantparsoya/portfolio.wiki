@@ -251,11 +251,44 @@ It is important to implement <code>Algebraic</code> module first as many rules i
 # <code>Special Functions </code>
 # <code>Miscellaneous</code>
 
-API for the classifier function will be similar to this:
+```python
+def rubi_integrator(func, x, showSteps=False, showRules=False, conds='piecewise', hints=None)
+```
+
+=== Phase 1 ===
+
+'''1.1 Improve Pattern Matching'''
+
+
+'''1.2'''
+
+==== Phase 2 === 
+
+'''2.1 Classification Function'''
+
+After I imporve the `.match()` function in SymPy. I will use it to classify the function into its respective decision tree. 
+
+Pseudo code for the classification function:
+```python
+
+
+```
+
 ``` python
 >>> rubi_expression_classifier((1+sin(x))**3)
 sin
 ```
+
+
+
+
+
+
+
+
+
+
+
 
 
 '''Converting Mathematica Rules to SymPy''' 
