@@ -264,7 +264,7 @@ def rubi_integrator(func, x, showSteps=False, showRules=False, conds='piecewise'
 
 == Phase 2 == 
 
- === 2.1 Classification of Expression ===
+=== Classification of Expression ===
 
 We first need to classify function into its respective integrating function where pattern matching will be to determine which rule to apply.
 
@@ -297,7 +297,7 @@ def rubi_integrator(expr, var, showSteps=False, showRules=False, exprtype=None, 
 
 Dictionary variable <code>function_map</code> stores the name of function for each expression type. This allows us to pass hints to the integrator. <code>showSteps</code>is used to show evaluated integral after each rule is applied. <code>showRules</code> is used to show which rule was used during integration.
 
-=== Identification of Expression type ===
+=== Matching Patterns on Expression ===
 
 After we have identified the type of expression and passed the expression to its respective integrating function. We will use pattern matching extensively to match the expression to another function where rules are implemented:
 ``` python
