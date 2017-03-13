@@ -277,7 +277,7 @@ mapping = {
 'tan': rubi_integrate_tan
 }
 
-def rubi_integrator(expr, var, exprtype=None, hints=None):
+def rubi_integrator(expr, var, showSteps=False, showRules=False, exprtype=None, hints=None):
     if exprtype:
         return mapping[exprtype](expr, var)
 
