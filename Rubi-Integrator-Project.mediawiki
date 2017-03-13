@@ -262,7 +262,7 @@ def rubi_integrator(func, x, showSteps=False, showRules=False, conds='piecewise'
 
 '''1.2'''
 
-==== Phase 2 === 
+=== Phase 2 === 
 
 '''2.1 Classification Function'''
 
@@ -270,7 +270,26 @@ After I imporve the `.match()` function in SymPy. I will use it to classify the 
 
 Pseudo code for the classification function:
 ```python
+# Dictionary of functions to their decision tree functions
+mapping = {
+'sin': rubi_integrate_sin,
+'cos': rubi_integrate_cos,
+'tan': rubi_integrate_tan
+}
 
+def rubi_integrator(expr, var, exprtype=None, hints=None):
+    if exprtype:
+        return mapping[exprtype](expr, var)
+
+    #classify function based on decision trees implemented
+    func = set([sin, cos, tan])
+
+    #classificaiton of expression
+    for i in func:
+        if expr.has(i) & Or(*[not expr.has(j) for j in func - {i}]):
+            return mapping[i.__name__](expr, var)
+
+    return rubi_integrate_rational(expr,var)
 
 ```
 
