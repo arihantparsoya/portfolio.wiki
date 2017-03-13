@@ -354,8 +354,23 @@ Rubi rules are designed to prevent rules as far as possible. However we might ne
 
 = Timeline =
 
+''' Community Bonding Period (5-30 May) '''
+My vacations will start from 5th May. I will use that time to learn more about pattern matching in SymPy and understand its implementation better. I will begin my work on <code>rubi_integrate</code> parallely to get a head start and implement it for some subset of integrals(probably for Algebraic Linear Products) with complete documentation and testing of rules. This will help me get prepared for the coding period.
+
+''' Week 1 (30 May - 6 June) '''
 
 
+Pattern matching
+
+Algebriac Linear Products
+
+Log
+
+Exp
+
+Trig
+
+Trig Inverse
 
 = How do i fit in? =
 
