@@ -83,10 +83,10 @@ My intention is to implement Rubi Integrator in SymPy which includes doing the f
 # Tools that check consistency of the rules.
 # Measuring the speed of module after each module is implemented.
 
-== The Plan ==
+= The Plan =
 
 
-=== manualintegrate and Rubi Integrator ===
+== manualintegrate and Rubi Integrator ==
 
 <code>manualintegrate()</code>in SymPy also relies on rule based technique of integration. However the number of rules implemented are very less and are implemented in full generality. It also has functionality to return the steps and rules involved in solving the integration.
 ```python
@@ -96,7 +96,7 @@ RewriteRule(rewritten=x**4 + 6*x**2 + 9, substep=AddRule(substeps=[PowerRule(bas
 
 Implementing <code>rubi_integrate()</code> will be different from manualintegrate() but it needs to be [[merged|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] with <code>manualintegrate()</code>, I will discuss implementation details in later sections. 
 
-=== Pattern Matching and Integrand Classification ===
+== Pattern Matching and Integrand Classification ==
 
 Classification of integrand includes identifying the type of integrand. The integrand needs to be classified into the following categories(based on the classification of rules in Rubi website):
 
@@ -116,7 +116,7 @@ Pattern matching is required to map the integrand to its function where the rule
 sin
 ```
 
-=== Utility Functions ===
+== Utility Functions ==
 
 Utility functions are required to facilitate integration methods to check conditions or use other integration technique. For example(written in mathematica): 
 ``` mathematica
@@ -126,7 +126,7 @@ FreeQ[{a,b,c},x] && NonzeroQ[b^2-4*a*c]
 ```
 Require using <code>Subs[Int[],var,subs], NonzeroQ[exp]</code> functions to solve the equation. There are many other functions that needs to be implemented in order to make implementation of rules easier. I will use rules implemented in mathematica as reference to implement these functions. I will implement these functions parallelly while implementing the rules.
 
-''' Simplifiction '''
+=== Simplifiction ===
 
 It is possible that pattern matching doesnt match the expression properly eventhough rules are available to integrate it. Sometimes, the expression might not be in just the right form to apply pattern matching on it. For Example:
 
@@ -140,7 +140,7 @@ None
 
 This happens because <code>expr</code> automatically simplifies to <code>5*exp(4*x + 16)</code>, we need to convert it into standard form in order to match the pattern correctly. This is handled using <code>SimplifyIntegrand</code> in Mathematica. We will need to use similar function in order to make the integrand in standard form which can be easily be matched by <code>.match()</code> function.
 
-=== Piecewise function ===
+== Piecewise function ==
 
 Current <code>integrate()</code>in SymPy is smart enough to return the answer in <code>Piecewise</code> function when necessary conditions are unknown to integrate the expression. In some situations, the rules implemented may not match the expression exactly due to insuffecient conditions given in the expression. In these cases, the function should return a <code>Piecewise</code> function whenever possible. For example SymPy returns:
 
@@ -171,28 +171,28 @@ In a more complicated case we may still need to call to integrate() or a specifi
 
 Similar behaviour is expected from <code>rubi_integrate()</code>. 
 
-=== Testing ===
+== Testing ==
 
 
 
-=== Documentation ===
+== Documentation ==
 
-'''LaTeX documentation in PDF'''
+=== LaTeX documentation in PDF ===
 
 Documenting each rule in SymPy will be very painful while implmenenting and can be prone to errors. I am planning to write code which can implement automatic documentation in latex. The program will automatically be able to sort the rules in the order they are implemented in the function along with the conditions implied on it. It is viable since the code for decision tree is implemented in increasing complexity of the rules.
 
-'''Sphinx Documentation'''
+=== Sphinx Documentation ===
 
 
-=== Pattern Matching ===
+== Pattern Matching ==
 
-=== Speed ===
+== Speed ==
 
 Measuring speed
 
 <write after Aarons reply>
 
-=== None === 
+== None ==
 Function whould be able to handle the following
 
 side plan
@@ -237,7 +237,7 @@ Pattern Matching Functions in Mathematica are:
 # Replace All
 # Delete Cases
 
-== Implementation Details == 
+= Implementation Details = 
 
 It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebric functions(while using substitution techniques). I plan to implement rules in the order stated in the [[Rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
 
@@ -255,31 +255,34 @@ It is important to implement <code>Algebraic</code> module first as many rules i
 def rubi_integrator(func, x, showSteps=False, showRules=False, conds='piecewise', hints=None)
 ```
 
-=== Phase 1 ===
+== Phase 1 ==
 
-'''1.1 Improve Pattern Matching'''
+=== 1.1 Improve Pattern Matching ===
 
 
-'''1.2'''
+===1.2 ===
 
-=== Phase 2 === 
+== Phase 2 == 
 
-'''2.1 Classification Function'''
+ === 2.1 Classification of Expression ===
 
-After I imporve the `.match()` function in SymPy. I will use it to classify the function into its respective decision tree. 
+We first need to classify function into its respective integrating function where pattern matching will be to determine which rule to apply.
 
-Pseudo code for the classification function:
+Pseudo code for the classification of expression:
 ```python
-# Dictionary of functions to their decision tree functions
-mapping = {
+# Dictionary of expression type to their respective integration functions
+function_map = {
 'sin': rubi_integrate_sin,
 'cos': rubi_integrate_cos,
 'tan': rubi_integrate_tan
 }
 
 def rubi_integrator(expr, var, showSteps=False, showRules=False, exprtype=None, hints=None):
+    if not expr.has(var):
+        return expr*var
+
     if exprtype:
-        return mapping[exprtype](expr, var)
+        return function_map[exprtype](expr, var, showSteps, showRules)
 
     #classify function based on decision trees implemented
     func = set([sin, cos, tan])
@@ -287,43 +290,83 @@ def rubi_integrator(expr, var, showSteps=False, showRules=False, exprtype=None, 
     #classificaiton of expression
     for i in func:
         if expr.has(i) & Or(*[not expr.has(j) for j in func - {i}]):
-            return mapping[i.__name__](expr, var)
+            return function_map[i.__name__](expr, var, showSteps, showRules)
 
-    return rubi_integrate_rational(expr,var)
+    return rubi_integrate_rational(expr,var, showSteps, showRules)
+```
+
+Dictionary variable <code>function_map</code> stores the name of function for each expression type. This allows us to pass hints to the integrator. <code>showSteps</code>is used to show evaluated integral after each rule is applied. <code>showRules</code> is used to show which rule was used during integration.
+
+=== Identification of Expression type ===
+
+After we have identified the type of expression and passed the expression to its respective integrating function. We will use pattern matching extensively to match the expression to another function where rules are implemented:
+``` python
+a = Wild('a', exclude=[x])
+b = Wild('b', exclude=[x])
+c = Wild('c', exclude=[x])
+d = Wild('d', exclude=[x])
+n = Wild('n', exclude=[x])
+m = Wild('m', exclude=[x])
+
+def rubi_integrate_sin(expr, var, showSteps, showRules):
+    #((a*sin(e + f*x))**m)*(b*cos(e + f*x)**n)
+    if expr.match(((a*sin(e + f*x))**m)*(b*cos(e + f*x)**n)):
+        cns = expr.match(((a*sin(e + f*x))**m)*(b*cos(e + f*x)**n))
+        return intcossin1(cns[a],cns[b],cns[e],cns[m],cns[n],var, showSteps, showRules)
+    #(a + b*sin(c + d*x))**n
+    else expr.match((a + b*sin(c + d*x))**n):
+        cns = expr.match((a + b*sin(c + d*x))**n)
+        return intsin1(cns[a], cns[b], cns[c], cns[d], cns[n], showSteps, showRules)
+    ...
 
 ```
+=== Implemeting Rules ===
+
+Rubi integrator has ~10,000 rules which needs to be implemented in python. To enhance my productivity, I am working on generating rules in python by parsing rules [[written|http://www.apmaths.uwo.ca/%7Earich/DownloadRubi.html]] in Mathematica. It should be fairly easy to create decision tree for a subset of integrals. There was also dicussion about returning <code>Piecewise</code> function when there are insuffecient conditions about the constants in the function. This can be handled by returning a <code>Piecewise</code> function in the end of conditional statements. Example:
 
 ``` python
->>> rubi_expression_classifier((1+sin(x))**3)
-sin
+def intsin1(a,b,c,d,n, showSteps, showRules):
+    '''
+    Function which integrates integrands of type:
+        (a + b*sin(c + d*x))**n
+    '''
+    if integer(2*n):
+        if n>1:
+            if positive((n-1)/2):
+                return -1/d*(rubi_integrate((1-x**2)**(n-1/2)).subs(x, cos(c + d*x)))
+            else:
+                h1 = -1/d*(rubi_integrate((1-x**2)**(n-1/2)).subs(x, cos(c + d*x)))
+                h2 = -b*cos(c + d*x)*(b*(sin(c + d*x)))**(n-1)/d*n + (b**2*(n-1)*(rubi_integrate(b*sin(c + d*x)**(n-2))))/n
+                return Piecewise((h1, positive((n-1)/2)),(h2, True))
+        ...
+
 ```
 
+Helper functions such as <code>integer</code> and may other will be implemented parallely while implemeting decision tree. Most helper functions are already implemented in Mathematica, it will be easier if we parse those functions using sympy.parser(that will probably require improving sympy.parser). Documentation for each rule will be written in the function where it is implemented.
+
+=== Testing ===
+
+Rubi website already [[provides|http://www.apmaths.uwo.ca/%7Earich/IntegrationProblems/MathematicaSyntaxFiles/MathematicaSyntaxFiles.html]] large sets of test. I will be implementing atleast one test for each rule manually. 
+
+=== Consistency Checking ===
+
+Rubi rules are designed to prevent rules as far as possible. However we might need to check  
+
+= Timeline =
 
 
 
 
-
-
-
-
-
-
-
-
-'''Converting Mathematica Rules to SymPy''' 
-
-In order to convert thousands the rules from mathematica syntax to sympy syntax, we need to implement many utility functions which are written in mathematica. For 
-
-== How do i fit in? ==
+= How do i fit in? =
 
 I have been working with SymPy for quite sometime now (almost a year now). I am very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using I N Herstien), with an ongoing course in Theory of Computation. Also after that i started reading the "Rotman JJ" book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the [[PRs for FpGroup|https://github.com/sympy/sympy/pull/10350]] in SymPy though it has not been merged since i could not get enough time during my ongoing college semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
 
 I am now also familiar with the working of GAP software, using it for more than 4 months now, i have asked quite a few questions about its source code on its mailing list.
 Though there may be some loose ends since it may be hard to explain the ideas in my proposal without getting too deeply involved in the implementation, since getting very strictly to the point of implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
 
-== Notes ==
+= Notes =
 
-I don't have any commitments during summer and I want to work 50-60 hours in a week. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will not major have exams till mid September, hence I will still be able to contribute around 30 hours in a week during college. 
+I don't have any commitments during summer and I want to work 50-60 hours per week. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will not major have exams till mid September, hence I will still be able to contribute around 30 hours in a week during college. 
 
 The work done in this project will form a platform for future rubi based projects such as solvers, matrix algebra, etc. I `will` still be closely involved with development of those ideas and fixing any issues and bugs found in this module. It will be interesting to see how the project turns out in the end.
 I believe that this project will be a huge boost for integration module as well as rubi based projects. I have developed this proposal with consultation with my mentors Ondřej Čertík, Aaron Meurer, Sumith Kulal and Srajan Garg.
