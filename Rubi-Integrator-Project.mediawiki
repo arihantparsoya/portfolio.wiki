@@ -306,7 +306,9 @@ For complete sample code please refer this [[gist|https://gist.github.com/parsoy
 
 === Code Generation ===
 
-Rubi integrator has ~10,000 rules which needs to be implemented in python. To enhance my productivity, I am working on generating rules in python by parsing Rubi integration rules [[written|http://www.apmaths.uwo.ca/%7Earich/DownloadRubi.html]] in Mathematica. I have written a gist [[here|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]] which parses some subset of rules.
+Rubi integrator has ~10,000 rules which needs to be implemented in python. To enhance my productivity, I am working on generating rules in python by parsing Rubi integration rules [[written|http://www.apmaths.uwo.ca/%7Earich/DownloadRubi.html]] in Mathematica. I have written a gist [[here|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]] which parses some subset of rules. 
+
+Code generation also helps us to add our own rules easily as compared to manual implementation where it becomes difficult to check SymPy code for thousands of rules.
 
 Rubi rules in mathematica are implemented in increasing order of their conditions:
 ``` Mathematica
