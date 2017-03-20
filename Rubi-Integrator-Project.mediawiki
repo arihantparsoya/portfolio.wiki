@@ -86,6 +86,10 @@ My intention is to implement Rubi Integrator in SymPy which includes doing the f
 # Writing and generating documentation of rules.
 # Measuring the speed of module after each module is implemented.
 
+== Improve Pattern matching in SymPy ==
+
+Sympy already has <code>.match()</code> functionality which can be used to match expression to patterns. However, we need faster and more optimised algorithm that to match many expressions. This can be achieved by implementing stroring the expression as a trie structure and and traversing through the graph. If the expression tree 
+
 == manualintegrate and Rubi Integrator ==
 
 <code>manualintegrate()</code>in SymPy also relies on rule based technique of integration. However the number of rules implemented are very less and are implemented in full generality. It also has functionality to return the steps and rules involved in solving the integration.
@@ -95,26 +99,6 @@ RewriteRule(rewritten=x**4 + 6*x**2 + 9, substep=AddRule(substeps=[PowerRule(bas
 ```
 
 Implementing <code>rubi_integrate()</code> will be different from manualintegrate() but it needs to be [[merged|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] with <code>manualintegrate()</code>, I will discuss implementation details in later sections.
-
-== Pattern Matching and Integrand Classification ==
-
-Classification of integrand includes identifying the type of integrand. The integrand needs to be classified into the following categories(based on the classification of rules in Rubi website):
-
-# <code>Algebraic</code>
-# <code>Exponential</code>
-# <code>Logarithmic</code>
-# <code>Trigonometric</code>
-# <code>Inverse Trigonometric</code>
-# <code>Hyperbolic</code>
-# <code>Inverse Hyperbolic</code>
-# <code>Special Functions </code>
-# <code>Miscellaneous</code>
-
-Pattern matching is required to map the integrand to its function where the rules are implemented.
-``` python
->>> rubi_expression_classifier((1+sin(x))**3)
-sin
-```
 
 == Utility Functions ==
 
@@ -171,9 +155,6 @@ In a more complicated case we may still need to call to integrate() or a specifi
 
 Similar behaviour is expected from <code>rubi_integrate()</code>.
 
-== None ==
-Function whould be able to handle the following
-
 = Implementation Details =
 
 == Phase 1 ==
@@ -184,7 +165,7 @@ Function whould be able to handle the following
 
 === manualintegrate and Rubi ===
 
-<code>manualintegrate</code> in SymPy already uses rule based integration techniques. Rubi integration will be merged with <code>manualintegrate</code> to [[prevent multiple rule based integration algorithms|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]].
+<code>manualintegrate</code> in SymPy already uses rule based integration techniques. Rubi integration will be merged with <code>manualintegrate</code> to [[prevent multiple rule based integration algorithms|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] in SymPy.
 
 It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebraic functions(while using substitution techniques). I plan to implement rules in the order stated in the [[Rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
 
@@ -202,7 +183,7 @@ It is important to implement <code>Algebraic</code> module first as many rules i
 def rubi_integrator(func, var, showRules=False, exprtype=None, hints=None)
 ```
 
-I have written a gist [[here|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]] which uses most of <code>manualintegrate</code> to implement a subset of Rubi integration rules. We first identify the type of expression(Algebraic, Exponential, etc.) and decide which subset of rules apply for that expression. Pseudo code for classification(full function can be found here):
+I have written a gist [[here|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]] which uses most of <code>manualintegrate()</code> code to implement a subset of Rubi integration rules. We first identify the type of expression(Algebraic, Exponential, etc.) and decide which subset of rules apply for that expression. Pseudo code for classification(full function can be found here):
 ``` python
 def integral_steps(integrand, symbol, **options):
     integral = IntegralInfo(integrand, symbol)
