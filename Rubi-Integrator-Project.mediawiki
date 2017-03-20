@@ -477,6 +477,7 @@ if NonzeroQ(b*c-a*d) & ZeroQ(m+n+2) & NonzeroQ(m+1)
 
 For complete sample code please refer this [[gist|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]].
 
+
 = Timeline =
 
 ''' Community Bonding Period (5-30 May) '''
@@ -501,7 +502,7 @@ Trig Inverse
 
 I have been working with SymPy for around a year now. I have learnt the algorithms <code>manualintegrate</code> uses and how to integrate Rubi integrator with it. I have been doing calculus for more than four years and I have taken courses in Calculus which covers most of what is requires in this project. I am reading up more about pattern matching and algorithms by myself to get more understanding and come up with better ideas of how they can be implemented for expressions. I am comfortable in using Mathics and I have been reading their code to understand how their pattern matching works.
 
-I have worked out my ideas for subset of rules and implemented them in gists([[|]], [[|]]) to have better understanding of the implementation. I want to use GSoC as a platform to implement my ideas and improve my skills while working closely with SymPy community.
+I have worked out my ideas for subset of rules and implemented them in gists([[code generation|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]], [[implementation|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]) to have better understanding of the implementation. I want to use GSoC as a platform to implement my ideas and improve my skills while working closely with SymPy community.
 
 = Notes =
 
