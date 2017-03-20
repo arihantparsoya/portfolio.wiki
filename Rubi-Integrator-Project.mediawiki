@@ -72,6 +72,9 @@ Here is list of all of my contributions in chronological order:
 * ('''Closed''') <code>Unable to solve heaviside equations</code> [https://github.com/sympy/sympy/issues/11216 #11216]
 * ('''Closed''') <code>Set range of a Symbol</code> [https://github.com/sympy/sympy/issues/11217 #11217]
 
+
+= The Plan =
+
 == Summary of Discussions ==
 
 [[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] which partially implements trigonometric rules for Rubi Integrator using if/then/else decision tree. Much of my ideas are inspired from his work.
@@ -83,9 +86,6 @@ My intention is to implement Rubi Integrator in SymPy which includes doing the f
 # Writing and generating documentation of rules.
 # Tools that check consistency of the rules.
 # Measuring the speed of module after each module is implemented.
-
-= The Plan =
-
 
 == manualintegrate and Rubi Integrator ==
 
