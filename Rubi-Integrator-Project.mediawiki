@@ -484,16 +484,27 @@ For complete sample code please refer this [[gist|https://gist.github.com/parsoy
 My vacations will start from 5th May. I will use that time to learn more about pattern matching in SymPy and understand its implementation better. I will begin my work on <code>rubi_integrate</code> parallely to get a head start and implement it for some subset of integrals(probably for Algebraic Linear Products) with complete documentation and testing of rules. This will help me get prepared for the coding period.
 
 ''' Week 1 (30 May - 5 June) '''
+
 ''' Week 2 (6 June - 12 June) '''
+
 ''' Week 3 (13 June - 19 June) '''
+
 ''' Week 4 (20 June - 26 June) '''
+
 ''' Week 5 (27 June - 3 July) '''
+
 ''' Week 6 (4 July - 10 July) '''
+
 ''' Week 7 (11 July - 17 July) '''
+
 ''' Week 8 (18 July - 24 July) '''
+
 ''' Week 9 (25 July - 31 July) '''
+
 ''' Week 10 (1 August - 7 August) '''
+
 ''' Week 11 (8 August - 14 August) '''
+
 ''' Week 12 (15 August - 21 August) '''
 
 Pattern matching
