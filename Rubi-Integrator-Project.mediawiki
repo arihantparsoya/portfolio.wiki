@@ -18,15 +18,15 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. I want to help other people to solve problems using SymPy easily by making making integration faster and easier to use. I started using Python when I was working on an image processing using openCV. I like Python for its user intuitive API and large community and documentation which is always ready to help when needed.
+Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. I want to help other people to solve problems using SymPy easily by making its integration module faster and easier to use. I started using Python when I was working on an image processing project using openCV. I like Python for its user intuitive API and large community which is always there to help when needed.
 
 I know Git as I have been using it for over a year now to contribute towards SymPy and other programming projects.
 
 == Programming Experience ==
 
-I have been programming in Python since past 2 years and have greatly improved my knowledge from when I began. I mostly use Python in data analysis for my data visualization projects. Python has powerful libraries and good documentation which help any newbie quickly implement his ideas. I began using SymPy around 1 year ago to recheck my calculations and solve problems which would take long time doing by hand. This helped to improve my productivity in learning courses. I used <code>Singularity Functions</code> extensively while I was taking Solid Mechanics course. Singularity functions are helpful because it gave all the relevant things I needed(such as slope, deviation, etc).
+I have been programming in Python since past 2 years and have greatly improved my knowledge from when I began. I mostly use Python for data analysis in my projects. Python has powerful libraries and good documentation which help any newbie quickly implement his ideas. I began using SymPy around a year ago to recheck my calculations and solve problems which would take long time doing by hand. This helped to improve my productivity in learning courses. I used <code>Singularity Functions</code> extensively while I was taking Solid Mechanics course. Singularity functions are helpful because it gave all the relevant things I needed(such as slope, deviation, etc).
 
-I like building new stuff and tinkering with new ideas. I created things like scrumtracker, open source gaming website, etc. I also participate in coding hackathons very frequently(my team secured 3rd place in Kandy.io).
+I like building new stuff and tinkering with new ideas. I created things like scrumtracker, open source gaming website, etc. I also participate in coding hackathons very frequently(my team secured 3rd position in Kandy.io).
 
 = Contributions =
 
@@ -72,7 +72,6 @@ Here is list of all of my contributions in chronological order:
 * ('''Closed''') <code>Unable to solve heaviside equations</code> [https://github.com/sympy/sympy/issues/11216 #11216]
 * ('''Closed''') <code>Set range of a Symbol</code> [https://github.com/sympy/sympy/issues/11217 #11217]
 
-
 = The Plan =
 
 == Summary of Discussions ==
@@ -81,10 +80,10 @@ Here is list of all of my contributions in chronological order:
 
 My intention is to implement Rubi Integrator in SymPy which includes doing the following:
 
-# Implement rule based integration rules in SymPy.
-# Implement ways to automatically generate decision tree based on the rules.
-# Writing and generating documentation of rules.
+# Improve SymPys pattern matching algorithm.
+# Implement ways to automatically generate decision tree by parsing rules implemented in Mathematica.
 # Tools that check consistency of the rules.
+# Writing and generating documentation of rules.
 # Measuring the speed of module after each module is implemented.
 
 == manualintegrate and Rubi Integrator ==
@@ -172,80 +171,14 @@ In a more complicated case we may still need to call to integrate() or a specifi
 
 Similar behaviour is expected from <code>rubi_integrate()</code>.
 
-== Testing ==
-
-
-
-== Documentation ==
-
-=== LaTeX documentation in PDF ===
-
-Documenting each rule in SymPy will be very painful while implmenenting and can be prone to errors. I am planning to write code which can implement automatic documentation in latex. The program will automatically be able to sort the rules in the order they are implemented in the function along with the conditions implied on it. It is viable since the code for decision tree is implemented in increasing complexity of the rules.
-
-=== Sphinx Documentation ===
-
-
-== Pattern Matching ==
-
-== Speed ==
-
-Measuring speed
-
-<write after Aarons reply>
-
 == None ==
 Function whould be able to handle the following
-
-side plan
-
-
-# Implement Rubi 4.9 pattern matching in SymPy for some subsets of integrals.
-# Implement compiler for these patterns. If/then/else decsion tree.
-# External features such as mathematica pattern matching and association and rules functions in Sympy.
-# Improvement of pattern matching in sympy.
-# Measure the speed of algorithms.
-# tools to produce a lated pdf with all rules typesetter.
-# sphinx documentation with all rules.
-# tools to check consistency of rules.
-
-Transformation rules must be:
-
-# properly defined rule consists of a mathematical expression followed by any required restrictions on the domains of the variables in the rule.
-# Conditions on a properly defined rule must restrict its application to the domain over which it is valid.
-# applications of rules must eventually result in an expression that can be made no simpler (i.e. an expression to which no rules applies)
-# Sometimes it is convenient to assign a value to a local variable so it can be used multiple times in a rule’s conditions or body without having to recompute it.
-# at most one of the rules can be applicable to any given expression
-
-Rules must follow:
-# Properly defined rules include additional conditions so that they are applied only if a simplification actually results and so that collections of rules are mutually exclusive
-# goal is to minimize the number of rules, by making them mutually exclusive while at the same time maximizing their generality.
-
-Efficient pattern matching:
-
-the software platform supporting a repository should store the rules in the form of a discrimination net based on the tree structure of expressions. Then, for example, all rules applicable to expressions of the form sin(u) will be collected in one branch of the tree, all differentiation rules in another, all integration rules in another, etc. Then the rules in each branch will be recursively subdivided based on the form of its arguments, etc.
-
-With the rules stored in such a discrimination net, the rule applicable to a given expression can be quickly found by a simple tree walk in log(n) time, where n is the number of rules in the repository.
-
-Advantages of this project:
-
-# Human and machine readable. Since rules are defined using mathematical formulas rather than pro- cedural programming constructs, they express a self-contained mathematical fact that can be attractively displayed in standard two-dimensional mathematical notation.
-
-# Able to show simplification steps. The successive application of rules exactly corresponds to the steps required to simplify an expression. Thus when a rule is applied, it can display itself in standard mathematical notation as justification for the step, and then suspend further simplification so the partially simplified result is returned.
-
-Pattern Matching Functions in Mathematica are:
-# Cases
-# Position
-# Replace All
-# Delete Cases
 
 = Implementation Details =
 
 == Phase 1 ==
 
-=== 1.1 Improve Pattern Matching ===
-
-
-===1.2 ===
+=== Improve Pattern Matching ===
 
 == Phase 2 ==
 
@@ -477,48 +410,51 @@ if NonzeroQ(b*c-a*d) & ZeroQ(m+n+2) & NonzeroQ(m+1)
 
 For complete sample code please refer this [[gist|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]].
 
+''' Testing '''
+
 
 = Timeline =
 
 ''' Community Bonding Period (5-30 May) '''
 My vacations will start from 5th May. I will use that time to learn more about pattern matching in SymPy and understand its implementation better. I will begin my work on <code>rubi_integrate</code> parallely to get a head start and implement it for some subset of integrals(probably for Algebraic Linear Products) with complete documentation and testing of rules. This will help me get prepared for the coding period.
 
-''' Week 1 (30 May - 5 June) '''
-
-''' Week 2 (6 June - 12 June) '''
+''' Week 1 and 2 (30 May - 12 June) '''
+* Rewrite pattern matching algorithm in sympy
+* Write tests and Documentation
+* Submit PR
 
 ''' Week 3 (13 June - 19 June) '''
+* Implement parsing functions for Algebriac rules
+* Write tests for <code>rubi_integrate()</code> and consistency check of rules
+* Measure speed of integration as compared to already implemented algorithms in SymPy
+* Write documentation and submit PR
 
 ''' Week 4 (20 June - 26 June) '''
+* Implement Logarithmic rules
 
 ''' Week 5 (27 June - 3 July) '''
+* Implement Exponential rules
 
 ''' Week 6 (4 July - 10 July) '''
+* Implement Trigonometric rules
 
 ''' Week 7 (11 July - 17 July) '''
+* Implement Inverse Trigonometric rules
 
 ''' Week 8 (18 July - 24 July) '''
+* Implement Hyperbolic and Inverse Hyperbolic rules
 
 ''' Week 9 (25 July - 31 July) '''
+* Implement rules for Special functions
 
 ''' Week 10 (1 August - 7 August) '''
+* Implement rules for Miscellaneous functions
 
 ''' Week 11 (8 August - 14 August) '''
+* Complete Sphinx documentation and produce LaTeX documentation of rules implemented
 
 ''' Week 12 (15 August - 21 August) '''
-
-Pattern matching
-
-Algebriac Linear Products
-
-Log
-
-Exp
-
-Trig
-
-Trig Inverse
-
+* Buffer Period
 = How do i fit in? =
 
 I have been working with SymPy for around a year now. I have learnt the algorithms <code>manualintegrate</code> uses and how to integrate Rubi integrator with it. I have been doing calculus for more than four years and I have taken courses in Calculus which covers most of what is required in this project. I am reading up more about pattern matching and algorithms by myself to get more understanding and come up with better ideas of how they can be implemented for expressions. I am comfortable in using Mathics and I have been reading their code to understand how their pattern matching works.
