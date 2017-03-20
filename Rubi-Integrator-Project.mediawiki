@@ -18,7 +18,7 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. I want to help other people to solve problems using SymPy easily by making making integration faster and easier to use. I started using Python when I was working on an image procesing using openCV. I like Python for its user intuitive API and large community and documentation which is always ready to help when needed.
+Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. I want to help other people to solve problems using SymPy easily by making making integration faster and easier to use. I started using Python when I was working on an image processing using openCV. I like Python for its user intuitive API and large community and documentation which is always ready to help when needed.
 
 I know Git as I have been using it for over a year now to contribute towards SymPy and other programming projects.
 
@@ -253,7 +253,7 @@ Pattern Matching Functions in Mathematica are:
 
 <code>manualintegrate</code> in SymPy already uses rule based integration techniques. Rubi integration will be merged with <code>manualintegrate</code> to [[prevent multiple rule based integration algorithms|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]].
 
-It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebric functions(while using substitution techniques). I plan to implement rules in the order stated in the [[Rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
+It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebraic functions(while using substitution techniques). I plan to implement rules in the order stated in the [[Rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
 
 # <code>Algebraic</code>
 # <code>Exponential</code>
@@ -336,7 +336,7 @@ SineRule1(context=2*sin(3), symbol=x)
 
 ''' Implementation of Rules '''
 
-We can implement rules directly in the decisition tree itself. Example:
+We can implement rules directly in the decision tree itself. Example:
 ``` python
 def rubi_linear_rational_integrator(a,b,m,x):
     if eq(a,0):
@@ -346,7 +346,7 @@ def rubi_linear_rational_integrator(a,b,m,x):
             return x**(m+1)/(m+1)*(b**(m))
     ...
 ```
-Or, define each rule as indivdual function:
+Or, define each rule as individual function:
 ``` python
 def rubi_linear_rational_integrator(a,b,m,x):
     if eq(a,0):
@@ -383,7 +383,7 @@ Consistency check of rules is necessary to make sure that:
 
 My goal will be to minimize the number of rules, by making them mutually exclusive while at the same time maximizing their generality.
 
-Defining each rules as seperate function allows us to check the rule applied for a particular integrand:
+Defining each rules as separate function allows us to check the rule applied for a particular integrand:
 ``` python
 assert integral_steps((2*sympy.sin(3 + 2*x))**1,x).__class__ == SineRule2
 assert integral_steps((2*sympy.sin(3 + 0*x))**1,x).__class__ == SineRule1
@@ -410,7 +410,7 @@ Int[(a_.+b_.*x_)^m_.*(c_+d_.*x_)^n_,x_Symbol] :=
   (a+b*x)^(m+1)*(c+d*x)^(n+1)/((b*c-a*d)*(m+1)) /;
 FreeQ[{a,b,c,d,m,n},x] && NonzeroQ[b*c-a*d] && ZeroQ[m+n+2] && NonzeroQ[m+1]
 ```
-We can get indivdual rules for the above code as(after using pattern matching to get conditions on the variables):
+We can get individual rules for the above code as(after using pattern matching to get conditions on the variables):
 ``` python
 {'pattern': 'Int[1/((a_+b_.*x_)*(c_+d_.*x_)),x_Symbol]', 'transform': 'Int[1/(a*c+b*d*x^2),x]', 'condition': ['n == -1', 'm == -1', 'FreeQ[{a,b,c,d},x]', 'ZeroQ[b*c+a*d]']}
 {'pattern': 'Int[1/((a_.+b_.*x_)*(c_.+d_.*x_)),x_Symbol]', 'transform': 'b/(b*c-a*d)*Int[1/(a+b*x),x] - d/(b*c-a*d)*Int[1/(c+d*x),x]', 'condition': ['n == -1', 'm == -1', 'FreeQ[{a,b,c,d},x]', 'NonzeroQ[b*c-a*d]']}
@@ -476,3 +476,50 @@ if NonzeroQ(b*c-a*d) & ZeroQ(m+n+2) & NonzeroQ(m+1)
 3. Helper functions such as <code>PositiveIntegerQ</code> and <code>NonzeroQ</code> will also be implemented simultaneously while implementing decision tree in sympy.
 
 For complete sample code please refer this [[gist|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]].
+
+= Timeline =
+
+''' Community Bonding Period (5-30 May) '''
+My vacations will start from 5th May. I will use that time to learn more about pattern matching in SymPy and understand its implementation better. I will begin my work on <code>rubi_integrate</code> parallely to get a head start and implement it for some subset of integrals(probably for Algebraic Linear Products) with complete documentation and testing of rules. This will help me get prepared for the coding period.
+
+''' Week 1 (30 May - 6 June) '''
+
+
+Pattern matching
+
+Algebriac Linear Products
+
+Log
+
+Exp
+
+Trig
+
+Trig Inverse
+
+= How do i fit in? =
+
+I have been working with SymPy for around a year now. I have learnt the algorithms <code>manualintegrate</code> uses and how to integrate Rubi integrator with it. I have been doing calculus for more than four years and I have taken courses in Calculus which covers most of what is requires in this project. I am reading up more about pattern matching and algorithms by myself to get more understanding and come up with better ideas of how they can be implemented for expressions. I am comfortable in using Mathics and I have been reading their code to understand how their pattern matching works.
+
+I have worked out my ideas for subset of rules and implemented them in gists([[|]], [[|]]) to have better understanding of the implementation. I want to use GSoC as a platform to implement my ideas and improve my skills while working closely with SymPy community.
+
+= Notes =
+
+I don't have any commitments during summer and I want to work 50-60 hours per week. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will not major have exams till mid September, hence I will still be able to contribute around 30 hours in a week during college.
+
+The work done in this project will form a platform for future rubi based projects such as solvers, matrix algebra, etc. I `will` still be closely involved with development of those ideas and fixing any issues and bugs found in this module. It will be interesting to see how the project turns out in the end.
+I believe that this project will be a huge boost for integration module as well as rubi based projects. I have developed this proposal with consultation with my mentors Ondřej Čertík, Aaron Meurer, Sumith Kulal and Srajan Garg.
+
+= Relevant Discussions and References =
+
+# [[Ondřej Čertík's PR on Rubi #8036 |https://github.com/sympy/sympy/pull/8036]]
+# Github issues on Rubi integrator [[#12233|https://github.com/sympy/sympy/issues/12233]], [[#7749|https://github.com/sympy/sympy/issues/7749]]
+# [[Francesco Bonazzi's PR on Sort key for rule pattern dispatch|https://github.com/sympy/sympy/pull/8055]]
+# [[Proposal for a new pattern matching by Francesco Bonazzi's|https://github.com/sympy/sympy/wiki/Proposal-for-a-new-pattern-matching]]
+# [[A Knowledge Repository for Indefinite Integration Based on Transformation Rules by D.J. Jeffrey and A.D. Rich |http://www.apmaths.uwo.ca/%7Earich/A%20Rule-based%20Knowledge%20Repository.pdf]]
+# [[Searching Techniques for Intergral Tables by Richard J Fateman | http://www.academia.edu/156058/Searching_Techniques_for_Integral_Tables]]
+# [[Pattern Matching in Mathematica - Wikipedia | https://en.wikipedia.org/wiki/Pattern_matching#Pattern_matching_in_Mathematica]]
+# [[Patter Matching Functions in Mathematica | http://reference.wolfram.com/language/guide/PatternMatchingFunctions.html]]
+# [[Rules and Patterns in Mathematica|http://reference.wolfram.com/language/guide/RulesAndPatterns.html]]
+# [[Rete Algorithm | https://en.wikipedia.org/wiki/Rete_algorithm]]
+# [[Pythons Guide for Documentation|https://docs.python.org/devguide/documenting.html]]
