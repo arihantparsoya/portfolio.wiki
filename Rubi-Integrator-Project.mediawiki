@@ -492,6 +492,9 @@ My vacations will start from 5th May. I will use that time to learn more about p
 ''' Week 7 (11 July - 17 July) '''
 ''' Week 8 (18 July - 24 July) '''
 ''' Week 9 (25 July - 31 July) '''
+''' Week 10 (1 August - 7 August) '''
+''' Week 11 (8 August - 14 August) '''
+''' Week 12 (15 August - 21 August) '''
 
 Pattern matching
 
