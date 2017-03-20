@@ -393,8 +393,6 @@ if NonzeroQ(b*c-a*d) & ZeroQ(m+n+2) & NonzeroQ(m+1)
 
 For complete sample code please refer this [[gist|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]].
 
-''' Testing '''
-
 
 = Timeline =
 
