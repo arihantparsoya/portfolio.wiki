@@ -18,7 +18,7 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. I want to help other people to solve problems using SymPy easily by making its integration module faster and easier to use. I started using Python when I was working on an image processing project using openCV. I like Python for its user intuitive API and large community which is always there to help when needed.
+Hello, I am Arihant Parsoya a second year undergraduate student at IIT Bombay, India. I am pursuing bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. Using Vim over sublime drastically improved my productivity. I want to help other people to solve problems using SymPy easily by making its integration module faster and easier to use. I started using Python when I was working on an image processing project using openCV. I like Python for its user intuitive API and large community which is always there to help when needed.
 
 I know Git as I have been using it for over a year now to contribute towards SymPy and other programming projects.
 
@@ -88,7 +88,7 @@ My intention is to implement Rubi Integrator in SymPy which includes doing the f
 
 == Improve Pattern matching in SymPy ==
 
-Sympy already has <code>.match()</code> functionality which can be used to match expression to patterns. However, we need faster and more optimised algorithm that to match many expressions. This can be achieved by implementing stroring the expression as a trie structure and and traversing through the graph. If the expression tree 
+Sympy already has <code>.match()</code> functionality which can be used to match expression to patterns. However, we need faster and more optimised algorithm that to match many expressions. This can be achieved by implementing storing the expression as a trie structure and and traversing through the graph. If the expression tree 
 
 == manualintegrate and Rubi Integrator ==
 
@@ -110,9 +110,9 @@ FreeQ[{a,b,c},x] && NonzeroQ[b^2-4*a*c]
 ```
 Require using <code>Subs[Int[],var,subs], NonzeroQ[exp]</code> functions to solve the equation. There are many other functions that needs to be implemented in order to make implementation of rules easier. I will use rules implemented in mathematica as reference to implement these functions. I will implement these functions parallelly while implementing the rules.
 
-=== Simplifiction ===
+=== Simplification ===
 
-It is possible that pattern matching doesnt match the expression properly eventhough rules are available to integrate it. Sometimes, the expression might not be in just the right form to apply pattern matching on it. For Example:
+It is possible that pattern matching doesn't match the expression properly even though rules are available to integrate it. Sometimes, the expression might not be in just the right form to apply pattern matching on it. For Example:
 
 ``` python
 >>> expr = 5 * exp(4*(4 + x))
@@ -126,7 +126,7 @@ This happens because <code>expr</code> automatically simplifies to <code>5*exp(4
 
 == Piecewise function ==
 
-Current <code>integrate()</code>in SymPy is smart enough to return the answer in <code>Piecewise</code> function when necessary conditions are unknown to integrate the expression. In some situations, the rules implemented may not match the expression exactly due to insuffecient conditions given in the expression. In these cases, the function should return a <code>Piecewise</code> function whenever possible. For example SymPy returns:
+Current <code>integrate()</code>in SymPy is smart enough to return the answer in <code>Piecewise</code> function when necessary conditions are unknown to integrate the expression. In some situations, the rules implemented may not match the expression exactly due to insufficient conditions given in the expression. In these cases, the function should return a <code>Piecewise</code> function whenever possible. For example SymPy returns:
 
 ``` python
 >>> integrate(x**y, x)
@@ -407,7 +407,7 @@ My vacations will start from 5th May. I will use that time to learn more about p
 * Submit PR
 
 ''' Week 3 (13 June - 19 June) '''
-* Implement parsing functions for Algebriac rules
+* Implement parsing functions for Algebraic rules
 * Write tests for <code>rubi_integrate()</code> and consistency check of rules
 * Measure speed of integration as compared to already implemented algorithms in SymPy
 * Write documentation and submit PR
