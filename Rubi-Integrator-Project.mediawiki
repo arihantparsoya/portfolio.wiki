@@ -117,6 +117,7 @@ SymPy already has <code>.match()</code> functionality which can be used to match
 We need to change pattern matching to allow for pattern matching on subtrees, allowing more options on wildcard. 
 
 Francesco Bonazzi said:
+
 ```
 There should be minimal mathematical sensitive behavior, provided by the canonicalization of the pattern. 
 For example the pattern w+x should match x+y yielding {w: y}, even if the order is not the same. 
@@ -126,8 +127,11 @@ and not expressions such as {w1: y/z}. The only mathematical sensitive operation
 the canonicalizations of the pattern and the expression, after that only structural matching should happen.
 ```
 
+We can define a <code>Match</code> object which can match the given expression for given WildNode(matches a tree node) and WildSequence(which matches a tuple of node siblings):
+
+
 ```python
->>> a, b, x, y = symbols("a b x y")
+>>> a, b, x, y = Wild("a b x y")
 >>> m = Match(a+sin(b), wild=(b,), wildseq=(a,))
 >>> m.match(3+x+sin(y))
 {a: 3+x, b: y}
@@ -200,13 +204,10 @@ Similar behaviour is expected from <code>rubi_integrate()</code>.
 
 = Execution =
 
-== Phase 1 ==
+== Improve Pattern Matching ==
 
-=== Improve Pattern Matching ===
 
-== Phase 2 ==
-
-=== manualintegrate and Rubi ===
+== manualintegrate and Rubi ==
 
 <code>manualintegrate</code> in SymPy already uses rule based integration techniques. Rubi integration will be merged with <code>manualintegrate</code> to [[prevent multiple rule based integration algorithms|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] in SymPy.
 
@@ -349,7 +350,7 @@ assert integral_steps((2*sympy.sin(3 + 0*x))**1,x).__class__ == SineRule1
 ```
 For complete sample code please refer [[this gist|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]
 
-=== Decision Tree Generation ===
+== Decision Tree Generation ==
 
 Rubi integrator has ~10,000 rules which needs to be implemented in python. To enhance my productivity, I am working on generating rules in python by parsing Rubi integration rules [[written|http://www.apmaths.uwo.ca/%7Earich/DownloadRubi.html]] in Mathematica. I have written a gist [[here|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]] which parses some subset of rules. 
 
