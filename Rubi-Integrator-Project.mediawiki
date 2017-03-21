@@ -427,7 +427,7 @@ else:
             return x*(a+b*x)**m*(c+d*x)**m/(2*m+1) + 2*a*c*m/(2*m+1)*Int((a+b*x)**(m-1)*(c+d*x)**(m-1),x)
 ```
 ''' Notes '''
-# The tree generation algorithm needs to be improved further to accomodate for <code>Piecewise</code> functions.
+# The tree generation algorithm needs to be improved further to accommodate for <code>Piecewise</code> functions.
 # The function syntax needs to be improved further using SymPy's Mathematica parser.
 # The current output can be made more efficient by merging two consecutive if statements in the tree to get conditions like: 
 ``` python
