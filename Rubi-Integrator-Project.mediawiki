@@ -32,7 +32,7 @@ I like building new stuff and tinkering with new ideas. I created things like sc
 
 I started contributing to SymPy in May 2015. I already had some exposure to open source since I used it extensively for my coding projects. As I submitted my first PR to SymPy, the community was very encouraging and then I realised that being a part of SymPy community is one of the best opportunity I can get to improve myself as programmer and solve real world problems.
 
-Here is list of all of my contributions in chronological order:
+Here is the list of all of my contributions in chronological order:
 * ('''Merged''') <code>Improved manual integrate for manualintegrate(x**y, x)</code> [https://github.com/sympy/sympy/pull/12253 #12253]
 * ('''Merged''') <code>Updated expr.coeff() doctstring</code> [https://github.com/sympy/sympy/pull/12201 #12201]
 * ('''Merged''') <code>Empty intersection returns UniversalSet</code> [https://github.com/sympy/sympy/pull/12183 #12183]
@@ -284,7 +284,7 @@ def eval_sine2(a, m, integrand, symbol):
     '''
     return x**(m+1)/(m+1)*(a**(m))
 ```
-defining each rule as a function is a better approach as it allow us to do two things:
+defining each rule as a function is a better approach as it allow us to do two additional things:
 # Check consistency of rules after they are implemented. 
 # Writing documentation for each rule.
 
@@ -447,7 +447,7 @@ I have worked out my ideas for subset of rules and implemented them in gists([[c
 I don't have any commitments during summer and I want to work 50-60 hours per week. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will not major have exams till mid September, hence I will still be able to contribute around 30 hours in a week during college.
 
 The work done in this project will form a platform for future rubi based projects such as solvers, matrix algebra, etc. I '''will''' still be closely involved with development of those ideas and fixing any issues and bugs found in this module. It will be interesting to see how the project turns out in the end.
-I believe that this project will be a huge boost for integration module as well as rubi based projects. I have developed this proposal with consultation with my mentors Ondřej Čertík, Aaron Meurer, Sumith Kulal and Srajan Garg.
+I believe that this project will be a huge boost for integration module as well as rubi based projects.
 
 = Relevant Discussions and References =
 
@@ -460,5 +460,3 @@ I believe that this project will be a huge boost for integration module as well 
 # [[Pattern Matching in Mathematica - Wikipedia | https://en.wikipedia.org/wiki/Pattern_matching#Pattern_matching_in_Mathematica]]
 # [[Patter Matching Functions in Mathematica | http://reference.wolfram.com/language/guide/PatternMatchingFunctions.html]]
 # [[Rules and Patterns in Mathematica|http://reference.wolfram.com/language/guide/RulesAndPatterns.html]]
-# [[Rete Algorithm | https://en.wikipedia.org/wiki/Rete_algorithm]]
-# [[Pythons Guide for Documentation|https://docs.python.org/devguide/documenting.html]]
