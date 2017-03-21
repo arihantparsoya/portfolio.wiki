@@ -95,7 +95,7 @@ Multiple approaches have been proposed to implement rule based integration(Rubi)
 
 ''' Pattern Matching '''
 
-In this approach, the given expression is matched with all ~7000 rules until it finds its match. Once matched, rule transformation is applied on the expression. This approach has O(n) time complexity. We need to define new class <code> TransformationRule</code> which is capable of transforming a matching expression when certain conditions are satisfied.
+In this approach, the given expression is matched with all ~7000 rules until it finds its match. Once matched, rule transformation is applied on the expression. This approach has O(n) time complexity. We need to define new class <code>TransformationRule</code> which is capable of transforming a matching expression when certain conditions are satisfied.
 Example(taken from Francesco Bonazzi's proposal)
 ``` python
 >>> a, b, x, y = symbols("a b x y")
@@ -112,7 +112,26 @@ I will be using decision tree approach to implement Rubi integration in SymPy as
 
 == Improve Pattern matching in SymPy ==
 
-Sympy already has <code>.match()</code> functionality which can be used to match expression to patterns. However, it has bugs and we need faster and more optimised pattern matching that can be used to match many expressions. 
+SymPy already has <code>.match()</code> functionality which can be used to match expression to patterns. However, it has bugs and we need faster and more optimised pattern matching that can be used to match many patterns. 
+
+We need to change pattern matching to allow for pattern matching on subtrees, allowing more options on wildcard. 
+
+Francesco Bonazzi said:
+```
+There should be minimal mathematical sensitive behavior, provided by the canonicalization of the pattern. 
+For example the pattern w+x should match x+y yielding {w: y}, even if the order is not the same. 
+It is better to avoid all complications derived by the mathematically-sensitive pattern matcher in SymPy's core,
+that means, w1*z matched against the expression y should return {} (no match), 
+and not expressions such as {w1: y/z}. The only mathematical sensitive operations should be
+the canonicalizations of the pattern and the expression, after that only structural matching should happen.
+```
+
+```python
+>>> a, b, x, y = symbols("a b x y")
+>>> m = Match(a+sin(b), wild=(b,), wildseq=(a,))
+>>> m.match(3+x+sin(y))
+{a: 3+x, b: y}
+```
 
 == manualintegrate and Rubi ==
 
