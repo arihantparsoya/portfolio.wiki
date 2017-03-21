@@ -74,23 +74,11 @@ Here is the list of all of my contributions in chronological order:
 
 = The Plan =
 
-== Approach ==
+== Overview ==
 
-Multiple approaches have been proposed to implement rule based integration(Rubi). Such as:
+Rule based integration (rubi) consists of ~10,000 transformation rules which have been tabulated since last two centuries. CAS can match the integrand with the right rule to directly solve the integration without using general integration algorithms. Adding rubi to SymPy can be very helpful to SymPys integration module since it frees developers of algorithms from having to worry about the annoying and trivial problems and the special cases, and instead focus on the genuinely hard and interesting problems. Rubi rules are designed such that it always result in simpler expressions, which is helpful to SymPy users.
 
-''' Direct Pattern Matching '''
-
-In this approach, the given expression is matched with all ~7000 rules until it finds its match. Once matched, rule transformation is applied in the expression. This approach uses O(n) time complexity which can be further be reduced to O(log(n)) if we construct a common expression tree for all the patterns implemented. Each leave in the tree stores the transformation rule. Once the expression reaches as leaf, the transformation rule is applied. 
-
-''' Decision Tree '''
-
-This approach requires implementing decision tree for already known rules. We need to do some pattern matching before hand to identify which pattern does the expression belong to and apply rules based on the condiitons of the variables. Pattern matching in this case will be very localised to small subset of expressions which can be handled easily. 
-
-I will be using decision tree approach to implement Rubi integration in SymPy as it allows us to add additional functionality on rules such as returning <code>Piecewise</code> function and narrow down the number of patterns to be matched while searching for right rule.
-
-== Summary of Discussions ==
-
-[[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] which partially implements trigonometric rules for Rubi Integrator using if/then/else decision tree. Much of my ideas are inspired from his work.
+[[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] on rubi, which partially a subset of trigonometric rules in Rubi Integrator using if/then/else decision tree. Much of my ideas are inspired from his work.
 
 My intention is to implement Rubi Integrator in SymPy which includes doing the following:
 
@@ -100,11 +88,33 @@ My intention is to implement Rubi Integrator in SymPy which includes doing the f
 # Writing and generating documentation of rules.
 # Measuring the speed of module after each module is implemented.
 
+
+== Approach ==
+
+Multiple approaches have been proposed to implement rule based integration(Rubi). Such as:
+
+''' Pattern Matching '''
+
+In this approach, the given expression is matched with all ~7000 rules until it finds its match. Once matched, rule transformation is applied on the expression. This approach has O(n) time complexity. We need to define new class <code> TransformationRule</code> which is capable of transforming a matching expression when certain conditions are satisfied.
+Example(taken from Francesco Bonazzi's proposal)
+``` python
+>>> a, b, x, y = symbols("a b x y")
+>>> tr = TransformationRule(a+sin(b), sin(a)*cos(b), wild=(b,), wildseq=(a,))
+>>> tr.transform(3+x+sin(y))
+sin(3+x)*cos(y)
+```
+
+''' Decision Tree '''
+
+This approach requires implementing decision tree for a known pattern. We need to do some pattern matching beforehand to identify which pattern does the expression belong to and apply rules based on the conditions of <code>Wild</code> variables. Pattern matching in this case will be very localised to small subset of expressions which can be handled easily.
+
+I will be using decision tree approach to implement Rubi integration in SymPy as it allows us to add additional functionality on rules such as returning <code>Piecewise</code> function and narrow down the number of patterns to be matched while searching for correct transformation rule.
+
 == Improve Pattern matching in SymPy ==
 
-Sympy already has <code>.match()</code> functionality which can be used to match expression to patterns. However, we need faster and more optimised algorithm that to match many expressions. This can be achieved by implementing storing the expression as a trie structure and and traversing through the graph. If the expression tree 
+Sympy already has <code>.match()</code> functionality which can be used to match expression to patterns. However, it has bugs and we need faster and more optimised pattern matching that can be used to match many expressions. 
 
-== manualintegrate and Rubi Integrator ==
+== manualintegrate and Rubi ==
 
 <code>manualintegrate()</code>in SymPy also relies on rule based technique of integration. However the number of rules implemented are very less and are implemented in full generality. It also has functionality to return the steps and rules involved in solving the integration.
 ```python
@@ -136,7 +146,7 @@ It is possible that pattern matching doesn't match the expression properly even 
 None         
 ```
 
-This happens because <code>expr</code> automatically simplifies to <code>5*exp(4*x + 16)</code>, we need to convert it into standard form in order to match the pattern correctly. This is handled using <code>SimplifyIntegrand</code> in Mathematica. We will need to use similar function in order to make the integrand in standard form which can be easily be matched by <code>.match()</code> function.
+This happens because <code>expr</code> automatically simplifies to <code>5*exp(4*x + 16)</code>, we need to convert it into standard form in order to match the pattern correctly. This is handled using <code>SimplifyIntegrand()</code> in Mathematica. We will need to use similar function in order to make the integrand in standard form which can be easily be matched using <code>.match()</code> function.
 
 == Piecewise function ==
 
@@ -169,7 +179,7 @@ In a more complicated case we may still need to call to integrate() or a specifi
 
 Similar behaviour is expected from <code>rubi_integrate()</code>.
 
-= Implementation Details =
+= Execution =
 
 == Phase 1 ==
 
@@ -181,7 +191,7 @@ Similar behaviour is expected from <code>rubi_integrate()</code>.
 
 <code>manualintegrate</code> in SymPy already uses rule based integration techniques. Rubi integration will be merged with <code>manualintegrate</code> to [[prevent multiple rule based integration algorithms|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] in SymPy.
 
-It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebraic functions(while using substitution techniques). I plan to implement rules in the order stated in the [[Rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
+It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebraic functions(while using substitution techniques). I plan to implement rules in the order stated in the [[rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
 
 # <code>Algebraic</code>
 # <code>Exponential</code>
@@ -233,7 +243,9 @@ Sometimes we already know the type of expression we are dealing with, in that ca
 '''Additional Functionality:'''
 
 #  <code>showRules</code> argument can be passed to the function <code>rubi_integrate</code> to show the rule used to evaluate the expression.
+
 #  <code>showSteps</code> argument can be passed to the function <code>rubi_integrate</code> to intermediate steps in the evaluation of the integration.
+
 <code>key()</code> classifies the class of the function and returns the class of the expression. Using<code> do_one()</code>we find the rule which applies to the integrand. Example of decision tree for <code>sin_rule</code>:
 
 ``` python
@@ -299,15 +311,15 @@ def eval_sine2(a, m, integrand, symbol):
     return x**(m+1)/(m+1)*(a**(m))
 ```
 defining each rule as a function is a better approach as it allow us to do two additional things:
-# Check consistency of rules after they are implemented. 
+# Check consistency of rules after they are implemented.
 # Writing documentation for each rule.
 
 ''' Consistency Check of Rules '''
 
 Consistency check of rules is necessary to make sure that:
-# at most one of the rules can be applicable to any given expression
+# At most one of the rules can be applicable to any given expression
 # Conditions on a properly defined rule must restrict its application to the domain over which it is valid.
-# applications of rules must eventually result in an expression that can be made no simpler (i.e. an expression to which no rules applies)
+# Applications of rules must eventually result in an expression that can be made no simpler (i.e. an expression to which no rules applies)
 
 My goal will be to minimize the number of rules, by making them mutually exclusive while at the same time maximizing their generality.
 
@@ -316,9 +328,9 @@ Defining each rules as separate function allows us to check the rule applied for
 assert integral_steps((2*sympy.sin(3 + 2*x))**1,x).__class__ == SineRule2
 assert integral_steps((2*sympy.sin(3 + 0*x))**1,x).__class__ == SineRule1
 ```
-For complete sample code please refer this [[gist|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]
+For complete sample code please refer [[this gist|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]
 
-=== Code Generation ===
+=== Decision Tree Generation ===
 
 Rubi integrator has ~10,000 rules which needs to be implemented in python. To enhance my productivity, I am working on generating rules in python by parsing Rubi integration rules [[written|http://www.apmaths.uwo.ca/%7Earich/DownloadRubi.html]] in Mathematica. I have written a gist [[here|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]] which parses some subset of rules. 
 
@@ -368,16 +380,13 @@ def _construct_tree(root):
     else:
         e = 'if ' + str(root.children[0]) + ':'
         e = e + shift_tab(_construct_tree(root.children[0]))
-
         for i in range(1, len(root.children) - 1):
             e = e + '\nelif:'
             e = e + shift_tab(_construct_tree(root.children[i]))
-
         e = e + '\nelse:'
         e = e + shift_tab(_construct_tree(root.children[len(root.children) - 1]))
         return e
 ```
-
 Sample output for the above function is:
 ``` python
 if n == -1:
@@ -398,6 +407,7 @@ else:
             return x*(a+b*x)**m*(c+d*x)**m/(2*m+1) + 2*a*c*m/(2*m+1)*Int((a+b*x)**(m-1)*(c+d*x)**(m-1),x)
 ```
 ''' Notes '''
+# The tree generation algorithm needs to be improved further to accomodate for <code>Piecewise</code> functions.
 # The function syntax needs to be improved further using SymPy's Mathematica parser.
 # The current output can be made more efficient by merging two consecutive if statements in the tree to get conditions like: 
 ``` python
@@ -414,8 +424,8 @@ For complete sample code please refer this [[gist|https://gist.github.com/parsoy
 My vacations will start from 5th May. I will use that time to learn more about pattern matching in SymPy and understand its implementation better. I will begin my work on <code>rubi_integrate</code> parallely to get a head start and implement it for some subset of integrals(probably for Algebraic Linear Products) with complete documentation and testing of rules. This will help me get prepared for the coding period.
 
 ''' Week 1 and 2 (30 May - 12 June) '''
-* Rewrite pattern matching algorithm in sympy
-* Write tests and Documentation
+* Rewrite pattern matching algorithm in SymPy
+* Write tests and documentation
 * Submit PR
 
 ''' Week 3 (13 June - 19 June) '''
@@ -461,7 +471,7 @@ I have worked out my ideas for subset of rules and implemented them in gists([[c
 I don't have any commitments during summer and I want to work 50-60 hours per week. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will not major have exams till mid September, hence I will still be able to contribute around 30 hours in a week during college.
 
 The work done in this project will form a platform for future rubi based projects such as solvers, matrix algebra, etc. I '''will''' still be closely involved with development of those ideas and fixing any issues and bugs found in this module. It will be interesting to see how the project turns out in the end.
-I believe that this project will be a huge boost for integration module as well as rubi based projects.
+I believe that this project will be a huge boost for integration module as well as other rubi based projects which are currently under development.
 
 = Relevant Discussions and References =
 
