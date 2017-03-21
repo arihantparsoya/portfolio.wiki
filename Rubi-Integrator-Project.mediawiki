@@ -352,7 +352,7 @@ For complete sample code please refer [[this gist|https://gist.github.com/parsoy
 
 == Decision Tree Generation ==
 
-Rubi integrator has ~10,000 rules which needs to be implemented in python. To enhance my productivity, I am working on generating rules in python by parsing Rubi integration rules [[written|http://www.apmaths.uwo.ca/%7Earich/DownloadRubi.html]] in Mathematica. I have written a gist [[here|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]] which parses some subset of rules. 
+Rubi integrator has ~10,000 rules which needs to be implemented in python. To enhance my productivity, I am working on generating rules in python by parsing Rubi integration rules  [[written|http://www.apmaths.uwo.ca/%7Earich/DownloadRubi.html]] in Mathematica. I have written a gist [[here|https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac]] which parses some subset of rules. 
 
 Code generation also helps us to add our own rules easily as compared to manual implementation where it becomes difficult to check SymPy code for thousands of rules.
 
@@ -380,7 +380,7 @@ We can get individual rules for the above code as(after using pattern matching t
 {'pattern': 'Int[(a_+b_.*x_)^m_*(c_+d_.*x_)^m_,x_Symbol]', 'transform': 'x*(a+b*x)^m*(c+d*x)^m/(2*m+1) + 2*a*c*m/(2*m+1)*Int[(a+b*x)^(m-1)*(c+d*x)^(m-1),x]', 'condition': ['FreeQ[{a,b,c,d},x]', 'ZeroQ[b*c+a*d]', 'PositiveIntegerQ[m+1/2]']}
 ```
 
-After obtaining indivdual rules and their conditions, we construct a tree using those conditions. Each node in the tree represents a condition. Each parent in the tree can have multiple children  and the leaves of the tree will store the transformed expression. By doing a preorder traversal, it is possible to construct python code for the rules:
+After obtaining individual rules and their conditions, we construct a tree using those conditions. Each node in the tree represents a condition. Each parent in the tree can have multiple children  and the leaves of the tree will store the transformed expression. By doing a preorder traversal, it is possible to construct python code for the rules:
 
 ``` python
 def _construct_tree(root):
@@ -407,7 +407,8 @@ def _construct_tree(root):
         e = e + shift_tab(_construct_tree(root.children[len(root.children) - 1]))
         return e
 ```
-Sample output for the above function is:
+Output for the above function is:
+
 ``` python
 if n == -1:
     if m == -1:
