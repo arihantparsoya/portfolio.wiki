@@ -74,6 +74,18 @@ Here is the list of all of my contributions in chronological order:
 
 = The Plan =
 
+== Approach ==
+
+Multiple approaches have been proposed to implement rule based integration(Rubi). Such as:
+
+''' Direct Pattern Matching '''
+In this approach, the given expression is matched with all ~7000 rules until it finds its match. Once matched, rule transformation is applied in the expression. This approach uses O(n) time complexity which can be further be reduced to O(log(n)) if we construct a common expression tree for all the patterns implemented. Each leave in the tree stores the transformation rule. Once the expression reaches as leaf, the transformation rule is applied. 
+
+''' Decision Tree '''
+This approach requires implementing decision tree for already known rules. We need to do some pattern matching before hand to check which pattern does the expression belong to and apply rules based on the condiitons of the variables. Pattern matching in this case will be very localised to small subset of expressions which can be handled easily. 
+
+I will be using decision tree approach to implement Rubi integration in SymPy as it allows us to add additional functionality on rules such as returning <code>Piecewise</code> function and narrow down the number of patterns to be matched while searching for right rule.
+
 == Summary of Discussions ==
 
 [[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] which partially implements trigonometric rules for Rubi Integrator using if/then/else decision tree. Much of my ideas are inspired from his work.
