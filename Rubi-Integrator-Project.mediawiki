@@ -479,7 +479,7 @@ My vacations will start from 5th May. I will use that time to learn more about p
 * Implement rules for Miscellaneous functions
 
 ''' Week 11 (8 August - 14 August) '''
-* Complete Sphinx documentation and produce LaTeX documentation of rules implemented
+* Complete Sphinx documentation and produce LaTeX documentation of all rules implemented
 
 ''' Week 12 (15 August - 21 August) '''
 * Buffer Period
