@@ -481,7 +481,8 @@ My vacations will start from 5th May. I will use that time to learn more about p
 
 ''' Week 12 (15 August - 21 August) '''
 * Buffer Period
-= How do i fit in? =
+
+= How do I fit in? =
 
 I have been working with SymPy for around a year now. I have learnt the algorithms <code>manualintegrate</code> uses and how to integrate Rubi integrator with it. I have been doing calculus for more than four years and I have taken courses in Calculus which covers most of what is required in this project. I am reading up more about pattern matching and algorithms by myself to get more understanding and come up with better ideas of how they can be implemented for expressions. I am comfortable in using Mathics and I have been reading their code to understand how their pattern matching works.
 
@@ -498,6 +499,8 @@ I believe that this project will be a huge boost for integration module as well 
 
 # [[Ondřej Čertík's PR on Rubi #8036 |https://github.com/sympy/sympy/pull/8036]]
 # Github issues on Rubi integrator [[#12233|https://github.com/sympy/sympy/issues/12233]], [[#7749|https://github.com/sympy/sympy/issues/7749]]
+# [http://www.apmaths.uwo.ca/%7Earich/ Rubi Website]
+# [https://groups.google.com/d/msg/sympy/tZkSSN1fYgo/2lFvLkZJ8XYJ Google Group dicsussion on Pattern Matching]
 # [[Francesco Bonazzi's PR on Sort key for rule pattern dispatch|https://github.com/sympy/sympy/pull/8055]]
 # [[Proposal for a new pattern matching by Francesco Bonazzi's|https://github.com/sympy/sympy/wiki/Proposal-for-a-new-pattern-matching]]
 # [[A Knowledge Repository for Indefinite Integration Based on Transformation Rules by D.J. Jeffrey and A.D. Rich |http://www.apmaths.uwo.ca/%7Earich/A%20Rule-based%20Knowledge%20Repository.pdf]]
