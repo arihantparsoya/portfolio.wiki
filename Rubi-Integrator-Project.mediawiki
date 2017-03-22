@@ -80,13 +80,13 @@ Here is the list of all of my contributions in chronological order:
 
 Rule based integration (rubi) consists of ~10,000 transformation rules which have been tabulated since last two centuries. CAS can match the integrand with the right rule to directly solve the integration without using general integration algorithms. Adding rubi to SymPy can be very helpful to SymPys integration module since it frees developers of algorithms from having to worry about the annoying and trivial problems and the special cases, and instead focus on the genuinely hard and interesting problems. Rubi rules are designed such that it always result in simpler expressions, which is helpful to SymPy users.
 
-[[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] on rubi, which partially a subset of trigonometric rules in Rubi Integrator using if/then/else decision tree. Much of my ideas are inspired from his work.
+[[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] on implementing rubi, which partially implements a subset of Rubi trigonometric rules in SymPy using if/then/else decision tree. Much of my ideas are inspired from his work.
 
 My intention is to implement Rubi Integrator in SymPy which includes doing the following:
 
-# Improve SymPys pattern matching algorithm.
+# Improve SymPys pattern matching.
 # Implement ways to automatically generate decision tree by parsing rules implemented in Mathematica.
-# Tools that check consistency of the rules.
+# Build tools that check consistency of the rules.
 # Writing and generating documentation of rules.
 # Measuring the speed of module after each module is implemented.
 
@@ -97,7 +97,7 @@ Multiple approaches have been proposed to implement rule based integration(Rubi)
 
 ''' Pattern Matching '''
 
-In this approach, the given expression is matched with all ~7000 rules until it finds its match. Once matched, rule transformation is applied on the expression. This approach has O(n) time complexity. We need to define new class <code>TransformationRule</code> which is capable of transforming a matching expression when certain conditions are satisfied.
+In this approach, the given expression is matched with all ~10,000 rules until it finds its match. Once matched, rule transformation is applied on the expression. This approach has O(n) time complexity. We need to define new class <code>TransformationRule</code> which is capable of transforming a matching expression when certain conditions are satisfied.
 Example(taken from Francesco Bonazzi's proposal)
 ``` python
 >>> a, b, x, y = symbols("a b x y")
@@ -141,13 +141,13 @@ We can define a <code>Match</code> object which can match the given expression f
 
 == manualintegrate and Rubi ==
 
-<code>manualintegrate()</code>in SymPy also relies on rule based technique of integration. However the number of rules implemented are very less and are implemented in full generality. It also has functionality to return the steps and rules involved in solving the integration.
+<code>manualintegrate()</code> in SymPy also relies on rule based integration technique. However the number of rules implemented are very less and are implemented in full generality. It also has functionality to return the steps and rules involved in solving the integration.
 ```python
 >>> print(repr(integral_steps((x**2 + 3)**2 , x)))
 RewriteRule(rewritten=x**4 + 6*x**2 + 9, substep=AddRule(substeps=[PowerRule(base=x, exp=4, context=x**4, symbol=x), ConstantTimesRule(constant=6, other=x**2, substep=PowerRule(base=x, exp=2, context=x**2, symbol=x), context=6*x**2, symbol=x), ConstantRule(constant=9, context=9, symbol=x)], context=x**4 + 6*x**2 + 9, symbol=x), context=(x**2 + 3)**2, symbol=x)
 ```
 
-Implementing <code>rubi_integrate()</code> will be different from manualintegrate() but it needs to be [[merged|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] with <code>manualintegrate()</code>, I will discuss implementation details in later sections.
+Implementing <code>rubi_integrate()</code> will be similar to <code>manualintegrate()</code> and it will be [[merged|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] with <code>manualintegrate()</code>. So, far only 25 rules are implemented in <code>manualintegrate()</code>. We need to replace those rules with 10,000 rubi integration rules and implement decision trees which identifies correct rule for each expression. I will discuss implementation details in later sections.
 
 == Utility Functions ==
 
@@ -157,7 +157,7 @@ Int[1/(a_+b_.*x_+c_.*x_^2),x_Symbol] :=
   -2*Subst[Int[1/Simp[b^2-4*a*c-x^2,x],x],x,b+2*c*x] /;
 FreeQ[{a,b,c},x] && NonzeroQ[b^2-4*a*c]
 ```
-Require using <code>Subs[Int[],var,subs], NonzeroQ[exp]</code> functions to solve the equation. There are many other functions that needs to be implemented in order to make implementation of rules easier. I will use rules implemented in mathematica as reference to implement these functions. I will implement these functions parallelly while implementing the rules.
+Require using <code>Subs[Int[],var,subs], NonzeroQ[exp]</code> functions to solve the equation. There are many other functions that needs to be implemented in order to make implementation of rules easier. I will use functions which are already implemented in mathematica as reference to implement these functions in SymPy. I will implement these functions parallelly while implementing the rules.
 
 === Simplification ===
 
@@ -171,7 +171,7 @@ It is possible that pattern matching doesn't match the expression properly even 
 None         
 ```
 
-This happens because <code>expr</code> automatically simplifies to <code>5*exp(4*x + 16)</code>, we need to convert it into standard form in order to match the pattern correctly. This is handled using <code>SimplifyIntegrand()</code> in Mathematica. We will need to use similar function in order to make the integrand in standard form which can be easily be matched using <code>.match()</code> function.
+This happens because <code>expr</code> automatically simplifies to <code>5*exp(4*x + 16)</code>, we need to convert it into standard form in order to match the pattern correctly. This is handled using <code>SimplifyIntegrand()</code> in Mathematica. We will require similar function in order to make the integrand in standard form which can be easily be matched using <code>.match()</code> function.
 
 == Piecewise function ==
 
@@ -202,7 +202,7 @@ to do the pattern matching again). Here we just return the full thing in one ste
 In a more complicated case we may still need to call to integrate() or a specific rule.
 ```
 
-Similar behaviour is expected from <code>rubi_integrate()</code>.
+Similar behaviour is expected from <code>rubi_integrate()</code>. We can return a <code>Piecewise</code> function in the end of most decision tree (usually in <code>else:</code> condition) depending on the hierarchy of rules.
 
 = Execution =
 
@@ -210,8 +210,6 @@ Similar behaviour is expected from <code>rubi_integrate()</code>.
 
 
 == manualintegrate and Rubi ==
-
-<code>manualintegrate</code> in SymPy already uses rule based integration techniques. Rubi integration will be merged with <code>manualintegrate</code> to [[prevent multiple rule based integration algorithms|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] in SymPy.
 
 It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebraic functions(while using substitution techniques). I plan to implement rules in the order stated in the [[rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
 
@@ -229,7 +227,8 @@ It is important to implement <code>Algebraic</code> module first as many rules i
 def rubi_integrator(func, var, showRules=False, exprtype=None, hints=None)
 ```
 
-I have written a gist [[here|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]] which uses most of <code>manualintegrate()</code> code to implement a subset of Rubi integration rules. We first identify the type of expression(Algebraic, Exponential, etc.) and decide which subset of rules apply for that expression. Pseudo code for classification(full function can be found here):
+I have written a gist [[here|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]] which uses most of <code>manualintegrate()</code> code to implement a subset of Rubi integration rules. We first identify the type of expression(Algebraic, Exponential, etc.) and decide which subset of rules apply for that expression. Pseudo code for classification:
+
 ``` python
 def integral_steps(integrand, symbol, **options):
     integral = IntegralInfo(integrand, symbol)
@@ -332,25 +331,24 @@ def eval_sine2(a, m, integrand, symbol):
     '''
     return x**(m+1)/(m+1)*(a**(m))
 ```
-defining each rule as a function is a better approach as it allow us to do two additional things:
+Defining each rule as a function is a better approach as it allow us to do two additional things:
 # Check consistency of rules after they are implemented.
-# Writing documentation for each rule.
+# Writing documentation for each rule after function definition.
 
 ''' Consistency Check of Rules '''
 
-Consistency check of rules is necessary to make sure that:
-# At most one of the rules can be applicable to any given expression
-# Conditions on a properly defined rule must restrict its application to the domain over which it is valid.
-# Applications of rules must eventually result in an expression that can be made no simpler (i.e. an expression to which no rules applies)
-
 My goal will be to minimize the number of rules, by making them mutually exclusive while at the same time maximizing their generality.
 
-Defining each rules as separate function allows us to check the rule applied for a particular integrand:
+Defining each rules as separate function allows us to check the rule applied for a particular integrand(For complete sample code please refer [[this gist|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]):
 ``` python
 assert integral_steps((2*sympy.sin(3 + 2*x))**1,x).__class__ == SineRule2
 assert integral_steps((2*sympy.sin(3 + 0*x))**1,x).__class__ == SineRule1
 ```
-For complete sample code please refer [[this gist|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]
+
+I will develop tests which checks:
+# At most one of the rules can be applicable to any given expression
+# Conditions on a properly defined rule must restrict its application to the domain over which it is valid.
+# Applications of rules must eventually result in an expression that can be made no simpler (i.e. an expression to which no rules applies)
 
 == Decision Tree Generation ==
 
