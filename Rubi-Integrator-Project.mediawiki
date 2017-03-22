@@ -33,6 +33,8 @@ I like building new stuff and tinkering with new ideas. I created things like sc
 I started contributing to SymPy in May 2015. I already had some exposure to open source since I used it extensively for my coding projects. As I submitted my first PR to SymPy, the community was very encouraging and then I realised that being a part of SymPy community is one of the best opportunity I can get to improve myself as programmer and solve real world problems.
 
 Here is the list of all of my contributions in chronological order:
+
+* ('''Open''') <code>Improved pattern matching for is_Pow patterns</code>[https://github.com/sympy/sympy/pull/12396 #12396]
 * ('''Merged''') <code>Improved manual integrate for manualintegrate(x**y, x)</code> [https://github.com/sympy/sympy/pull/12253 #12253]
 * ('''Merged''') <code>Updated expr.coeff() doctstring</code> [https://github.com/sympy/sympy/pull/12201 #12201]
 * ('''Merged''') <code>Empty intersection returns UniversalSet</code> [https://github.com/sympy/sympy/pull/12183 #12183]
