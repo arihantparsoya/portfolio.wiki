@@ -6,8 +6,6 @@ Name: Arihant Parsoya
 
 University: [http://iitb.ac.in Indian Institute of Technology Bombay]
 
-Major: Civil Engineering
-
 email: parsoyaarihant@gmail.com
 
 github username: [https://github.com/parsoyaarihant parsoyaarihant]
@@ -18,7 +16,7 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-I am Arihant Parsoya, a second year undergraduate student at Indian Institute of Technology Bombay, India. I am pursuing Bachelors degree in Civil Engineering. I work on macOS Sierra with Vim as my primary text editor. Using Vim over sublime drastically improved my productivity. I want to help others solve problems using SymPy effortlessly by making its integration module faster and easier to use. I started using Python when I was working on an image processing project using openCV. I like Python for its user intuitive API and large community which is readily available for help. I have been using Git for over a year now to contribute towards SymPy and other programming projects based on openCV and data analysis.
+I am Arihant Parsoya, a second year undergraduate student at Indian Institute of Technology Bombay, India. I am interested in theoretical physics and computer science. I work on macOS Sierra with Vim as my primary text editor. Using Vim over sublime drastically improved my productivity. I want to help others solve problems using SymPy effortlessly by making its integration module faster and easier to use. I started using Python when I was working on an image processing project using openCV. I like Python for its user intuitive API and large community which is readily available for help. I have been using Git for over a year now to contribute towards SymPy and other programming projects based on openCV and data analysis.
 
 == Programming Experience ==
 
@@ -81,7 +79,6 @@ Rule based integration (rubi) consists of ~10,000 transformation rules which hav
 
 My intention is to implement Rubi Integrator in SymPy which includes doing the following:
 
-# Improve SymPys pattern matching.
 # Implement ways to automatically generate decision tree by parsing rules implemented in Mathematica.
 # Build tools that check consistency of the rules.
 # Writing and generating documentation of rules.
@@ -110,27 +107,6 @@ This approach requires implementing decision tree for a known pattern. We need t
 
 I will be using decision tree approach to implement Rubi integration in SymPy as it allows us to add additional functionality on rules such as returning <code>Piecewise</code> function and narrow down the number of patterns to be matched while searching for correct transformation rule.
 
-== Improve Pattern matching in SymPy ==
-
-SymPy already has <code>.match()</code> functionality which can be used to match expression to patterns. However, it has bugs and we need faster and more optimised pattern matching that can be used to match many patterns. 
-
-Pattern matching in SymPy is limited to structural matching of expressions. It is possible that pattern matching doesn't match the expression properly even though rules are available to integrate it. Sometimes, the expression might not be in just the right form to apply pattern matching on it. For Example:
-
-``` python
->>> expr = 5 * exp(4*(4 + x))
->>> pattern = a * exp(b*(c + x))
->>> expr.match(pattern)
->>> print(expr.match(pattern))
-None         
-```
-
-This happens because <code>expr</code> automatically simplifies to <code>5*exp(4*x + 16)</code>. The improved pattern matching system will be able to match such patterns by applying transformations on pattern based on assumptions on the variables(<code>Q.is_positive(), Q.is_integer(),</code> etc).
-
-``` python
->>> pattern = a * exp(b*c + b*x)
->>> print(expr.match(pattern))
-{a_: 5, b_: 4, c_: 4}
-```
 == manualintegrate and Rubi ==
 
 <code>manualintegrate()</code> in SymPy also relies on rule based integration technique. However the number of rules implemented are very less and are implemented in full generality. It also has functionality to return the steps and rules involved in solving the integration.
@@ -184,25 +160,6 @@ Similar behaviour is expected from <code>rubi_integrate()</code>. We can return 
 
 = Execution =
 
-== Improve Pattern Matching ==
-
-Francesco Bonazzi said:
-
-```
-There should be minimal mathematical sensitive behavior, provided by the canonicalization of the pattern. 
-For example the pattern w+x should match x+y yielding {w: y}, even if the order is not the same. 
-It is better to avoid all complications derived by the mathematically-sensitive pattern matcher in SymPy's core,
-that means, w1*z matched against the expression y should return {} (no match), 
-and not expressions such as {w1: y/z}. The only mathematical sensitive operations should be
-the canonicalizations of the pattern and the expression, after that only structural matching should happen.
-```
-Pattern matching in SymPy needs to be restructured to match the pattern lazily which will be faster and will give simpler answers. Mathematica provides allows adding assumptions to the variables during pattern matching. Improving assumption system of the variables is crutial to improve pattern matching. Currently the <code>.match()</code> function returns same answer, but it is not correct since it doesnt check the assumptions on the variables. When structural matching is not obtained, the function will simplify the pattern itself to check for better match. Example:
-
-``` python
->>> expr = (4*x)**2
->>> print(expr.match((b*x)**m), assumptions=(Q.is_positive(b)))
-{m_: 2, b_: 4}
-```
 
 == manualintegrate and Rubi ==
 
@@ -500,4 +457,5 @@ The work done in this project will form a platform for future rubi based project
 # [[A Knowledge Repository for Indefinite Integration Based on Transformation Rules by D.J. Jeffrey and A.D. Rich |http://www.apmaths.uwo.ca/%7Earich/A%20Rule-based%20Knowledge%20Repository.pdf]]
 # [[Searching Techniques for Intergral Tables by Richard J Fateman | http://www.academia.edu/156058/Searching_Techniques_for_Integral_Tables]]
 # [[Pattern Matching in Mathematica - Wikipedia | https://en.wikipedia.org/wiki/Pattern_matching#Pattern_matching_in_Mathematica]]
+# [[Patter Matching Functions in Mathematica | http://reference.wolfram.com/language/guide/PatternMatchingFunctions.html]]
 # [[Rules and Patterns in Mathematica|http://reference.wolfram.com/language/guide/RulesAndPatterns.html]]
