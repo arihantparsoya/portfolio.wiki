@@ -183,7 +183,7 @@ A <code>Pattern</code> object is used to store each node in the expression tree.
 
 ``` python
 def Pattern_create(expr):
-    # Identifies the type of expression and creates appropriate pattern object
+    # Identifies the type of expression and creates appropriate pattern object.
     if expr.is_atom():
         return AtomPattern(expr)
     else:
@@ -195,11 +195,11 @@ class Pattern(Basic):
     create = staticmethod(Pattern_create)
 
 class ExpressionPattern(Pattern):
-    
-    def __init__(self, expr):
-        self.head = Pattern.create(expr.head)
-        self.leaves = [Pattern.create(leaf) for leaf in expr.leaves]
-        self.expr = expr
+
+    def __init__(self, pattern):
+        self.head = Pattern.create(pattern)
+        self.leaves = [Pattern.create(leaf) for leaf in pattern]
+        self.expr = pattern
 ```
 
 Each node in the expression tree is stored as a <code>Pattern</code> object.
@@ -208,9 +208,21 @@ Each node in the expression tree is stored as a <code>Pattern</code> object.
 class Match(ExpressionPattern):
     # Class of Match object.
 
-    def match_wild(self, expr) #match for wildcard happens here.
-    
-    def match_sildseq(self, expr) #match for wildsequence happens here.
+    def __init__(self, pattern, transform, wild=None, wildseq=None)
+    # Creates pattern object of `pattern`.
+
+    def match(self, expr):
+    # returns transformed expression if `pattern` and `expr` are matched.
+    # uses `match_wildnodes()` and `wildsequence()` to match the pattern.
+
+    def match_wildnodes(self, leaf, expr):
+    # match for wildcard happens here
+    # The function traverses the expression tree of `leaf` to find wildnodes in `expr`
+
+    def match_sildseq(self, leaf, expr)
+    # match for wildsequence happens here
+    # The function traverses the expression tree of `leaf` to find wildsequence in `expr`
+
 ```
 
 
