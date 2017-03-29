@@ -107,6 +107,19 @@ This approach requires implementing decision tree for a known pattern. We need t
 
 I will be using decision tree approach to implement Rubi integration in SymPy as it allows us to add additional functionality on rules such as returning <code>Piecewise</code> function and narrow down the number of patterns to be matched while searching for correct transformation rule.
 
+== Improve Pattern Matching ==
+
+Sympy already has two pattern matchers <code>.match()</code> and <code>unify</code> which can be used to match patterns. However, they doesnt allow pattern matching on subexpressions. We need a pattern matcher which can match the expression structurally. Francesco Bonazzi suggested to create a <code>match</code>:
+
+```python
+>>> a, b, x, y = symbols("a b x y")
+>>> m = Match(a+sin(b), wild=(b,), wildseq=(a,))
+>>> m.match(3+x+sin(y))
+{a: 3+x, b: y}
+```
+
+<code>wild</code> signifies a <code>wildnode</code> and <code>wildseq</code> can match a tuple of wildnodes. In the above API, we can control which symbols should be used as <code>wildcards</code> and which should be used as <code>wildseq</code> without using <code>Wild</code> symbols.
+
 == manualintegrate and Rubi ==
 
 <code>manualintegrate()</code> in SymPy also relies on rule based integration technique. However the number of rules implemented are very less and are implemented in full generality. It also has functionality to return the steps and rules involved in solving the integration.
@@ -159,6 +172,46 @@ In a more complicated case we may still need to call to integrate() or a specifi
 Similar behaviour is expected from <code>rubi_integrate()</code>. We can return a <code>Piecewise</code> function in the end of most decision tree (usually in <code>else:</code> condition) depending on the hierarchy of rules.
 
 = Execution =
+
+== Match object ==
+
+Mathics is an open-source clone of Mathematica. Its code is open source and available. Most ideas of <code>match</code> object is inspired from Mathics.
+
+''' Basic structure of pattern matcher '''
+
+A <code>Pattern</code> object is used to store each node in the expression tree. These objects are used while matching a expression pattern. Structure can be defined as follows:
+
+``` python
+def Pattern_create(expr):
+    # Identifies the type of expression and creates appropriate pattern object
+    if expr.is_atom():
+        return AtomPattern(expr)
+    else:
+        return ExpressionPattern(expr)
+    ...
+
+class Pattern(Basic):
+    # Base class for all pattern objects
+    create = staticmethod(Pattern_create)
+
+class ExpressionPattern(Pattern):
+    
+    def __init__(self, expr):
+        self.head = Pattern.create(expr.head)
+        self.leaves = [Pattern.create(leaf) for leaf in expr.leaves]
+        self.expr = expr
+```
+
+Each node in the expression tree is stored as a <code>Pattern</code> object.
+
+``` python
+class Match(ExpressionPattern):
+    # Class of Match object.
+
+    def match_wild(self, expr) #match for wildcard happens here.
+    
+    def match_sildseq(self, expr) #match for wildsequence happens here.
+```
 
 
 == manualintegrate and Rubi ==
