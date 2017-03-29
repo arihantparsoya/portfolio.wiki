@@ -244,7 +244,7 @@ Time complexity of matcher can rapidly increase with length of expression. Parti
 [{3*x,4*x**5},{7*x**10}]
 ```
 
-Constructing the <code>Pattern</code> object using partition technique can reduce the search space of <code>match()</code> function.
+Constructing the <code>Pattern</code> object using partition technique can drastically reduce the search space of <code>match()</code> function.
 
 == manualintegrate and Rubi ==
 
