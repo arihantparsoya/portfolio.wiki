@@ -198,7 +198,7 @@ class ExpressionPattern(Pattern):
 
     def __init__(self, pattern):
         self.head = Pattern.create(pattern)
-        self.leaves = [Pattern.create(leaf) for leaf in pattern]
+        self.leaves = [Pattern.create(leaf) for leaf in partition(pattern)]
         self.expr = pattern
 ```
 
@@ -213,18 +213,38 @@ class Match(ExpressionPattern):
 
     def match(self, expr):
     # returns transformed expression if `pattern` and `expr` are matched.
-    # uses `match_wildnodes()` and `wildsequence()` to match the pattern.
+    # uses `match_wildnodes()` and `wildsequence()` to match the pattern recursively.
 
     def match_wildnodes(self, leaf, expr):
     # match for wildcard happens here
-    # The function traverses the expression tree of `leaf` to find wildnodes in `expr`
+    # The function traverses the expression tree of `leaf` to match wildnodes in `expr`
 
     def match_sildseq(self, leaf, expr)
     # match for wildsequence happens here
-    # The function traverses the expression tree of `leaf` to find wildsequence in `expr`
+    # The function traverses the expression tree of `leaf` to find match in `expr`
 
 ```
 
+Time complexity of matcher can rapidly increase with length of expression. Partitioning of Algebraic Subexpressions can help increase efficiency of matcher. Implementing pattern matcher where <code>expr</code> can be divided into different leaves based on the nature of symbols present. Example:
+
+* Collect constant terms in a sum:
+``` python
+>>> partition(a+b+c+x+y+3)
+[a+b+a+3,y+x]
+```
+* Collect factors in a product
+``` python
+>>> partition(a*b*3*x*y)
+[3*a*b,x*y]
+```
+
+* Separate even and odd explicit powers:
+``` python
+>>> partition(3*x+4*x**5+7*x**10)
+[{3*x,4*x**5},{7*x**10}]
+```
+
+Constructing the <code>Pattern</code> object using partition technique can reduce the search space of <code>match()</code> function.
 
 == manualintegrate and Rubi ==
 
