@@ -535,3 +535,4 @@ The work done in this project will form a platform for future rubi based project
 # [[Pattern Matching in Mathematica - Wikipedia | https://en.wikipedia.org/wiki/Pattern_matching#Pattern_matching_in_Mathematica]]
 # [[Patter Matching Functions in Mathematica | http://reference.wolfram.com/language/guide/PatternMatchingFunctions.html]]
 # [[Rules and Patterns in Mathematica|http://reference.wolfram.com/language/guide/RulesAndPatterns.html]]
+# [[Partitioning of algebraic subexpressions in computer algebra systems: an alternative to matching with an application to symbolic integration by Richard Fateman|https://people.eecs.berkeley.edu/~fateman/papers/partition-new2.pdf]]
