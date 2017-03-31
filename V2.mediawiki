@@ -179,7 +179,11 @@ Similar behaviour is expected from <code>rubi_integrate()</code>. We can return 
 
 Mathics is an open-source clone of Mathematica. Its code is open source and available. Most ideas of <code>match</code> object is inspired from Mathics. Mathics is GPL licensed, it's code cannot be copied into SymPy, it has to be written from scratch.
 
-''' Basic structure of pattern matcher '''
+
+
+''' Mathcing Commutative expressions '''
+
+Subgraph Isomorphism is a NP problem in Computer Science. 
 
 A <code>Pattern</code> object is used to store each node in the expression tree. These objects are used while matching a expression pattern. Structure can be defined as follows:
 
