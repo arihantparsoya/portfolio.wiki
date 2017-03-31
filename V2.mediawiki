@@ -176,13 +176,52 @@ Similar behaviour is expected from <code>rubi_integrate()</code>. We can return 
 
 == Match object ==
 
-Mathics is an open-source clone of Mathematica. Its code is open source and available. Most ideas of <code>match</code> object is inspired from Mathics. Mathics is GPL licensed, it's code cannot be copied into SymPy, it has to be written from scratch.
+=== Approach ===
 
-''' Matching Commutative expressions '''
+Subgraph Isomorphism is a NP problem in Computer Science.  Handling commutative expressions such as <code>Mul</code> and <code>Add</code> is particularly hard as the matcher has to match all possible combinations of pattern with the expression to get the right answer. 
 
-Subgraph Isomorphism is a NP problem in Computer Science.
+Mathematica also tries all the possible orders of arguments to try and find a match (taken from The Mathematica Book):
 
-''' Basic structure of pattern matcher '''
+```
+Whenever Mathematica encounters an orderless or commutative function such as Plus or Times in a pattern, 
+it effectively tests all the possible orders of arguments to try and find a match. 
+Sometimes, there may be several orderings that lead to matches. 
+In such cases, Mathematica just uses the first ordering it finds. 
+For example, h[x_ + y_, x_ + z_] could match h[a + b, a + b] with x a, y b, z b or with x b, y a, z a. 
+Mathematica tries the case x a, y b, z b first, and so uses this match. 
+```
+However, I think their code is much optimised. To intend to implement the pattern matcher specifically for RUBI integration which can be more efficient than a general pattern matcher, I have the following ideas in mind:
+
+''' partition() function '''
+
+Time complexity of matcher can rapidly increase with length of expression. [https://people.eecs.berkeley.edu/~fateman/papers/partition-new2.pdf Partitioning of Algebraic Subexpressions] can help increase efficiency of matcher. 
+
+Implement a <code>partition()</code> function which can partition an expression(node) into a dict of subexpressions(leaves of the node) which contains integration variable and which doesn’t:
+
+``` python
+>>> partition(a*sqrt(20)*cos(x)*sin(x)*(exp(x) + 10), x)
+{‘Trig’: [cos(x), sin(x)], ‘Add’: [exp(x) + 10)], ‘constant’ : [a*sqrt(20)]}
+>>> partition(10 + sin(x)*3 + log(x), x)
+{‘Mul’: [sin(x) * 3], ‘Log’: [log(x)], ‘constant’ : [10]}
+```
+
+''' Match '''
+
+<code>match()</code> function tries to match leaves of <code>pattern</code> to leaves of <code>expr</code> having same head('Mul', 'Trig', etc.). If a match is not found, it uses backtracking to match another leaf of the node.
+
+Example:
+``` python
+pattern = a + b*cos(x)
+expr = d*cos(x)
+
+partition(pattern) = {‘Mul” : [b*cos(x)], ‘constant’ : [a]}
+partition(expr) = {‘Mul” : [d*cos(x)]}
+
+for key in partition(pattern).keys(): # Match leaves having same head except for ‘constant’ terms
+	match(partition(pattern)[key], partition(expr)[key])
+```
+
+=== Basic structure of pattern matcher ===
 
 A <code>Pattern</code> object is used to store each node in the expression tree. These objects are used while matching a expression pattern. Structure can be defined as follows:
 
@@ -208,27 +247,6 @@ class ExpressionPattern(Pattern):
 ```
 
 Each node in the expression tree is stored as a <code>Pattern</code> object. Leaves of each <code>Pattern</code> object are sorted in order of expression head(<code>Add, Mul</code>, etc.) to better compare leaves of pattern and expression to be matched.
-
-Time complexity of matcher can rapidly increase with length of expression. [https://people.eecs.berkeley.edu/~fateman/papers/partition-new2.pdf Partitioning of Algebraic Subexpressions] can help increase efficiency of matcher. <code>partition()</code> is used to separate the function into list of subexpressions which contains <code>wildnodes</code>, <code>wildseq</code> and which doesn’t. This reduces the number or leaves which needs to be matched during matching.
-
-Example:
-
-* Collect constant terms in a sum:
-``` python
->>> partition(a+b+c+x+cos(y)+3, ‘Add’)
-[a+b+a+3, cos(y), x]
-```
-* Collect factors in a product
-``` python
->>> partition(a*b*3*x*exp(y), ‘Mul’)
-[3*a*b, x, exp(y)]
-```
-
-* Separate even and odd explicit powers:
-``` python
->>> partition(3*x+4*x**5+7*x**10, ‘Poly’)
-[{3*x,4*x**5},{7*x**10}]
-```
 
 <code>Match</code> object will do a structural matching of expression and pattern by traversing down the leaves of each node until it finds a match. If a match is not possible, it uses backtracking to traverse another leaf having same head(<code>Add, Mul</code>, etc.).
 
