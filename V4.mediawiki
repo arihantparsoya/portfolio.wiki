@@ -510,3 +510,5 @@ The work done in this project will form a platform for future rubi based project
 # [[Rules and Patterns in Mathematica|http://reference.wolfram.com/language/guide/RulesAndPatterns.html]]
 # [[Partitioning of algebraic subexpressions in computer algebra systems: an alternative to matching with an application to symbolic integration by Richard Fateman|https://people.eecs.berkeley.edu/~fateman/papers/partition-new2.pdf]]
 # [http://www.sciencedirect.com/science/article/pii/S0747717187800275 Complexity of matching problems by Dan Benanav]
+# [https://uni-obuda.hu/journal/Lengyel_60.pdf Validating Rule-based Algorithms by László Lengyel]
+# [https://github.com/mathics/Mathics Mathics]
