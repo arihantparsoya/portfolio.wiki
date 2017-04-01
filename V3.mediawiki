@@ -110,7 +110,7 @@ I will be using decision tree approach to implement Rubi integration in SymPy as
 
 == Improve Pattern Matching ==
 
-Sympy already has two pattern matchers <code>.match()</code> and <code>unify</code> which can be used to match patterns. All of SymPy's matchers so far were concerned in matching the whole expression. A user may have a huge expression, and be willing to apply a rewriterule to only some parts of it, that's why we need subtree matching. Francesco Bonazzi suggested to create a <code>match</code>:
+Sympy already has two pattern matchers <code>.match()</code> and <code>unify</code> which can be used to match patterns. All of SymPy's matchers so far were concerned in matching the whole expression. A user may have a huge expression, and be willing to apply a rewriterule to only some parts of it, that's why we need subtree matching. Francesco Bonazzi suggested to create a <code>Match</code>:
 
 ```python
 >>> a, b, x, y = symbols("a b x y")
@@ -120,6 +120,8 @@ Sympy already has two pattern matchers <code>.match()</code> and <code>unify</co
 ```
 
 <code>wild</code> signifies a <code>wildnode</code> and <code>wildseq</code> can match a tuple of wildnodes. In the above API, we can control which symbols should be used as <code>wildcards</code> and which should be used as <code>wildseq</code> without using <code>Wild</code> symbols.
+
+Pattern matching for commutative expressions is NP problem. Its time cost increases exponentially as the length of expression increase. Hence, I plan to implement a pattern matcher specifically designed for Rubi integration. This is going to have less functionality than a general pattern matcher but it will be faster, which is what we need to implement Rubi integration.
 
 == manualintegrate and Rubi ==
 
