@@ -228,12 +228,12 @@ for key in partition(pattern).keys(): # Match leaves having same head except for
 A <code>Pattern</code> object is used to store each node in the expression tree. These objects are used while matching a expression pattern. Structure can be defined as follows:
 
 ``` python
-def Pattern_create(expr):
+def Pattern_create(expr, var):
     # Identifies the type of expression and creates appropriate pattern object.
     if expr.is_atom():
-        return AtomPattern(expr)
+        return AtomPattern(expr, var)
     else:
-        return ExpressionPattern(expr)
+        return ExpressionPattern(expr, var)
     ...
 
 class Pattern(Basic):
@@ -241,9 +241,9 @@ class Pattern(Basic):
     create = staticmethod(Pattern_create)
 
 class ExpressionPattern(Pattern):
-    def __init__(self, pattern):
+    def __init__(self, pattern, var): # `var` is variable of integration
         self.head = Pattern.create(pattern)
-        self.leaves = [partition(pattern)]
+        self.leaves = [partition(pattern, var)]
         self.expr = pattern
 	...
 ```
@@ -257,7 +257,7 @@ Each node in the expression tree is stored as a <code>Pattern</code> object. Lea
 class Match(ExpressionPattern):
     # Class of Match object.
 
-    def __init__(self, pattern, transform, wild=None, wildseq=None)
+    def __init__(self, pattern, transform, wild=None, wildseq=None, var)
     # Creates pattern object of `Pattern`.
 
     def match(self, expr):
@@ -487,15 +487,15 @@ My vacations will start from 5th May. I will use community bonding period to dis
 
 = How do I fit in? =
 
-I have been working with SymPy for around a year now. I have learnt the algorithms manualintegrate uses and how to integrate Rubi integrator with it. I have been doing courses of calculus for more than four years now, which covers most of what is required in this project. I am reading up more about pattern matching and algorithms to get more understanding of the topic and to come up with better ideas on implementation of expressions. I am comfortable in using Mathics and have been reading their code to understand how their pattern matching works.
+I have been working with SymPy for around a year now. I have been reading about pattern matching algorithms for mathematical expressions through books(such as The Mathematica Book which discusses working of pattern matcher in Mathematica) and research papers to come up with better ideas on implementation of pattern matcher. I am comfortable in using Mathics(open source clone of Mathematica) and have been reading their code to understand how their pattern matching works.
 
-I have worked out my ideas for subset of rules and implemented them in gists([[implementation|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]) to have better understanding of the implementation. I want to use GSoC as a platform to implement my ideas and improve my skills while working closely with SymPy community. I have developed this proposal in consultation with my mentors. I have had discussions with Ondřej Čertík, Francesco Bonazzi and Aaron Meurer.
+I have worked out my ideas for subset of rules and implemented them in gists([[implementation|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]) to have better understanding of the implementation. This helped me to understand the algorithm used by manualintegrate and how to add RUBI integrator to it. 
 
 = Notes =
 
 I don't have any commitments during summer and I am going to work 50-60 hours per week during Summers. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will not have major exams till mid September and thus will still be able to contribute around 30 hours in a week during college.
 
-The work done in this project will form a platform for future rubi based projects such as solvers, matrix algebra, etc. I wish to be closely involved with development of those ideas and fixing any issues and bugs found in this module. I believe that this project will be a huge boost for integration module as well as other Rubi based projects which are currently under development.
+The work done in this project will form a platform for future rubi based projects such as solvers, matrix algebra, etc. I wish to be closely involved with development of those ideas and fixing any issues and bugs found in this module. I believe that this project will be a huge boost for integration module as well as other Rubi based projects which are currently under development. I have developed this proposal in consultation with my mentors. I have had discussions with Ondřej Čertík, Francesco Bonazzi and Aaron Meurer.
 
 = Relevant Discussions and References =
 
