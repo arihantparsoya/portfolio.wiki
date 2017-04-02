@@ -441,7 +441,7 @@ Example the following Mathematica code:
     a*x + IntSin[c,d,b,n,x]
 ```
 
-convertes to:
+converts to:
 
 ``` Python
 if (Or(EqQ(n, 0), EqQ(b, 0), EqQ(d, 0))):
