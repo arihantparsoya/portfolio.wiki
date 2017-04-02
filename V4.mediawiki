@@ -87,9 +87,9 @@ Here is the list of my contributions in chronological order:
 
 == Overview ==
 
-Rule based integration (rubi) consists of ~10,000 transformation rules which have been tabulated since last two centuries. CAS can match the integrand with the right rule to directly solve the integration without using general integration algorithms. Adding rubi to SymPy can be very helpful to SymPys integration module since it frees developers of algorithms from having to worry about the annoying and trivial problems and the special cases, and instead focus on the genuinely hard and interesting problems. Rubi rules are designed such that it always result in simpler expressions, which is helpful to SymPy users.
+Rule based integration (Rubi) consists of ~10,000 transformation rules which have been tabulated since last two centuries. CAS can match the integrand with the right rule to directly solve the integration without using general integration algorithms. Adding Rubi to SymPy can be very helpful to SymPy's integration module since it frees developers of algorithms from having to worry about the annoying and trivial problems and the special cases, and instead focus on the genuinely hard and interesting problems. Rubi rules are designed such that it always result in simpler expressions, which is helpful to SymPy users.
 
-[[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] on implementing rubi, which partially implements a subset of Rubi trigonometric rules in SymPy using if/then/else decision tree. Much of my ideas are inspired from his work.
+[[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] on implementing Rubi, which partially implements a subset of Rubi trigonometric rules in SymPy using if/then/else decision tree. Much of my ideas are inspired from his work.
 
 My intention is to implement Rubi Integrator in SymPy which includes doing the following:
 
@@ -135,7 +135,7 @@ Sympy already has two pattern matchers <code>.match()</code> and <code>unify</co
 
 <code>wild</code> signifies a <code>wildnode</code> and <code>wildseq</code> can match a tuple of wildnodes. In the above API, we can control which symbols should be used as <code>wildcards</code> and which should be used as <code>wildseq</code> without using <code>Wild</code> symbols.
 
-Pattern matching for commutative expressions is NP problem. Its time cost increases exponentially as the length of expression increase. Hence, I plan to implement a pattern matcher specifically designed for Rubi integration. This is going to have less functionality than a general pattern matcher but it will be faster, which is what we need to implement Rubi integration.
+Pattern matching for commutative expressions is NP problem. It's time cost increases exponentially as the length of expression increase. Hence, I plan to implement a pattern matcher specifically designed for Rubi integration. This is going to have less functionality than a general pattern matcher but it will be faster, which is what we need to implement Rubi integration.
 
 == manualintegrate and Rubi ==
 
@@ -146,7 +146,7 @@ Pattern matching for commutative expressions is NP problem. Its time cost increa
 RewriteRule(rewritten=x**4 + 6*x**2 + 9, substep=AddRule(substeps=[PowerRule(base=x, exp=4, context=x**4, symbol=x), ConstantTimesRule(constant=6, other=x**2, substep=PowerRule(base=x, exp=2, context=x**2, symbol=x), context=6*x**2, symbol=x), ConstantRule(constant=9, context=9, symbol=x)], context=x**4 + 6*x**2 + 9, symbol=x), context=(x**2 + 3)**2, symbol=x)
 ```
 
-Implementing <code>rubi_integrate()</code> will be similar to <code>manualintegrate()</code> and it will be [[merged|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] with <code>manualintegrate()</code>. So, far only 25 rules are implemented in <code>manualintegrate()</code>. We need to replace those rules with 10,000 rubi integration rules and implement decision trees which identifies correct rule for each expression. I will discuss implementation details in later sections.
+Implementing <code>rubi_integrate()</code> will be similar to <code>manualintegrate()</code> and it will be [[merged|https://groups.google.com/d/msg/sympy/MIdVFe3VQGg/OEAZcP2AAQAJ]] with <code>manualintegrate()</code>. So, far only 25 rules are implemented in <code>manualintegrate()</code>. We need to replace those rules with 10,000 Rubi integration rules and implement decision trees which identifies correct rule for each expression. I will discuss implementation details in later sections.
 
 == Utility Functions ==
 
@@ -208,7 +208,7 @@ For example, h[x_ + y_, x_ + z_] could match h[a + b, a + b] with x a, y b, z b 
 Mathematica tries the case x a, y b, z b first, and so uses this match. 
 ```
 
-However, I think their code is very optimised. I intend to implement the pattern matcher specifically for RUBI integration which can be more efficient than a general pattern matcher, I have the following ideas in mind:
+However, I think their code is very optimised. I intend to implement the pattern matcher specifically for Rubi integration which can be more efficient than a general pattern matcher, I have the following ideas in mind:
 
 ''' partition() function '''
 
@@ -294,7 +294,7 @@ class Match(ExpressionPattern):
 
 == manualintegrate and Rubi ==
 
-It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebraic functions(while using substitution techniques). I plan to implement rules in the order stated in the [[rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
+It is important to implement <code>Algebraic</code> module first as many rules in other modules has dependency to integration of Algebraic functions(while using substitution techniques). I plan to implement rules in the order stated in the [[Rubi|http://www.apmaths.uwo.ca/%7Earich/IntegrationRules/PortableDocumentFiles/PortableDocumentFiles.html]] website:
 
 # <code>Algebraic</code>
 # <code>Exponential</code>
@@ -429,7 +429,7 @@ I will develop tests which checks:
 
 == Decision Tree Generation ==
 
-<code>DownValues</code> in Mathematica allows us to arrange the rules in order of their complexity. By using <code>FullForm[DownValues[ Int ]]</code>, we can generate AST syntax of rules. Francesco has already [https://raw.githubusercontent.com/Upabjojr/RUBI_integration_rules/master/RUBI_DownValues_FullForm.txt converted] RUBI rules written in Mathematica into AST syntax. He has also written a [https://gist.github.com/Upabjojr/bc07c49262944f9c1eb0 parser] which converts them to Python syntax.
+<code>DownValues</code> in Mathematica allows us to arrange the rules in order of their complexity. By using <code>FullForm[DownValues[ Int ]]</code>, we can generate AST syntax of rules. Francesco has already [https://raw.githubusercontent.com/Upabjojr/RUBI_integration_rules/master/RUBI_DownValues_FullForm.txt converted] Rubi rules written in Mathematica into AST syntax. He has also written a [https://gist.github.com/Upabjojr/bc07c49262944f9c1eb0 parser] which converts them to Python syntax.
 
 Example the following Mathematica code: 
 ``` Mathematica
@@ -485,7 +485,7 @@ My vacations will start from 5th May. I will use community bonding period to dis
 * Add tests and Submit PR.
 
 ''' Week 5 and 6 (27 June - 10 July) '''
-* Implement RUBI utility functions in SymPy.
+* Implement Rubi utility functions in SymPy.
 * Add tests for helper functions and submit PR.
 
 ''' Week 7 and 8 (11 July - 24 July) '''
@@ -494,12 +494,12 @@ My vacations will start from 5th May. I will use community bonding period to dis
 
 ''' Week 9 (25 July - 31 July) '''
 * Implement Algebraic and Logarithmic rules in manualintegate. I want to spend more time to implement first set of rules.
-* Add tests. RUBI already has large set of tests written in mathematica syntax. I will parse them into SymPy syntax.
+* Add tests. Rubi already has large set of tests written in mathematica syntax. I will parse them into SymPy syntax.
 * Measure speed of integration w.r.t. normal SymPy integration.
 * Submit PR for Algebraic and Logarithmic rules.
 
 ''' Week 10 and 11 (1 August - 14 August ) '''
-* Implement RUBI rules of remaining expression types(similar to implementation of Algebraic and Logarithmic rules).
+* Implement Rubi rules of remaining expression types(similar to implementation of Algebraic and Logarithmic rules).
 * Add tests and submit PR for remaining rules.
 
 ''' Week 12 (15 August - 21 August) '''
@@ -511,13 +511,13 @@ My vacations will start from 5th May. I will use community bonding period to dis
 
 I have been working with SymPy for around a year now. I have been reading about pattern matching algorithms for mathematical expressions through books(such as 'The Mathematica Book' which discusses working of pattern matcher in Mathematica) and research papers to come up with better ideas on implementation of pattern matcher. I am comfortable in using Mathics(open source clone of Mathematica) and have been reading their code to understand how their pattern matching works.
 
-I have worked out my ideas for subset of rules and implemented them in gists([[implementation|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]) to have better understanding of the implementation. This helped me to understand the algorithm used by manualintegrate and how to add RUBI integrator to it. 
+I have worked out my ideas for subset of rules and implemented them in gists([[implementation|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]) to have better understanding of the implementation. This helped me to understand the algorithm used by manualintegrate and how to add Rubi integrator to it. 
 
 = Notes =
 
 I don't have any commitments during summer and I am going to work 50-60 hours per week during Summers. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will not have major exams till mid September and thus will still be able to contribute around 30 hours in a week during college.
 
-The work done in this project will form a platform for future rubi based projects such as solvers, matrix algebra, etc. I wish to be closely involved with development of those ideas and fixing any issues and bugs found in this module. I believe that this project will be a huge boost for integration module as well as other Rubi based projects which are currently under development. I have developed this proposal in consultation with my mentors. I have had discussions with Ondřej Čertík, Francesco Bonazzi and Aaron Meurer.
+The work done in this project will form a platform for future Rubi based projects such as solvers, matrix algebra, etc. I wish to be closely involved with development of those ideas and fixing any issues and bugs found in this module. I believe that this project will be a huge boost for integration module as well as other Rubi based projects which are currently under development. I have developed this proposal in consultation with my mentors. I have had discussions with Ondřej Čertík, Francesco Bonazzi and Aaron Meurer.
 
 = Relevant Discussions and References =
 
