@@ -457,7 +457,7 @@ else:
             Add(Mul(a, x), IntSin(c, d, b, n, x))a
 ```
 
-I will modify Francesco’s program to generate decision tree from AST syntax of Mathematica rules. I have written a gist [https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac here] which generated decision tree from the Mathematica syntax.
+I will modify Francesco’s program to generate decision tree from AST syntax of Mathematica rules. I have written a [https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac gist] which generated decision tree from Mathematica syntax.
 
 Pseudo code for decision tree generator:
 ``` python
@@ -520,7 +520,7 @@ My vacations will start from 5th May. I will use community bonding period to dis
 
 I have been working with SymPy for around a year now. I have been reading about pattern matching algorithms for mathematical expressions through books(such as 'The Mathematica Book' which discusses working of pattern matcher in Mathematica) and research papers to come up with better ideas on implementation of pattern matcher. I am comfortable in using Mathics(open source clone of Mathematica) and have been reading their code to understand how their pattern matching works. I also asked few questions about its source code on their mailing list.
 
-I have worked out my ideas for subset of rules and implemented them in gists([[implementation|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]) to have better understanding of the implementation. This helped me to understand the algorithm used by manualintegrate and how to add Rubi integrator to it. 
+I have worked out my ideas for subset of rules and implemented them in gists([[implementation|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]], [https://gist.github.com/parsoyaarihant/12fb3d977bcba3180afcf987e6468fac decision tree]) to have better understanding of implementation. This helped me to understand the algorithm used by <code>manualintegrate</code> and how to add Rubi to it.
 
 = Notes =
 
