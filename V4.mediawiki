@@ -30,11 +30,12 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-I am Arihant Parsoya, a second year undergraduate student at Indian Institute of Technology Bombay, India. I am interested in theoretical physics and computer science. I work on macOS Sierra with Vim as my primary text editor. Using Vim over other editors because it allows me to personalise my workflow and improve my productivity. I want to help others solve problems using SymPy effortlessly by making its integration module faster and easier to use. I started using Python when I was working on an image processing project using openCV. I like Python for its user intuitive API and large community which is readily available for help. I have been using Git for over a year now to contribute towards SymPy and other programming projects based on openCV and data analysis.
+I am Arihant Parsoya, a second year undergraduate student at Indian Institute of Technology Bombay, India. I am interested in physics and computer science. I work on macOS Sierra with Vim as my primary text editor. I use Vim over other editors because it allows me to personalise my workflow and improve my productivity. I want to help others solve problems using SymPy effortlessly by making its integration module faster and easier to use. I started using Python when I was working on an image processing project using openCV. I like Python for its user intuitive API and large community which is readily available for help. I have been using Git for over a year now to contribute towards SymPy and other programming projects based on openCV and data analysis.
 
 == Programming Experience ==
 
-I have been programming in Python since the last two years and have I like to believe I have garnered a good amount of knowledge. I use Python most of the times for data analysis in my projects. Python has powerful libraries and good documentation which help any beginners implement ideas easily. I began using SymPy around a year ago to recheck my calculations and solve problems with tedious hand calculations. This helped improve my productivity in learning courses. I used Singularity Functions extensively while I was taking Solid Mechanics course. Singularity functions are helpful because it gave all the relevant parameters I needed(such as slope, deviation, etc).
+I have been programming in Python since the last two years and I have garnered a good amount of knowledge. I use Python most of the times for data analysis in my projects. Python has powerful libraries and good documentation which help any beginner implement ideas easily. I began using SymPy around a year ago to recheck my calculations and solve problems with tedious hand calculations. This helped improve my productivity in learning courses. I used Singularity Functions extensively while I was taking Solid Mechanics course. Singularity functions are helpful because it gave all the relevant parameters I needed(such as slope, deviation, etc).
+
 I like building new things and tinkering with ideas. I have created things like scrumtracker, open source gaming website, etc. I also participate in coding hackathons very frequently. My team secured 3rd position in Kandy.io hackathon where we built online medical checkup system.
 
 = Contributions =
@@ -89,7 +90,7 @@ Here is the list of my contributions in chronological order:
 
 Rule based integration (Rubi) consists of ~10,000 transformation rules which have been tabulated since last two centuries. CAS can match the integrand with the right rule to directly solve the integration without using general integration algorithms. Adding Rubi to SymPy can be very helpful to SymPy's integration module since it frees developers of algorithms from having to worry about the annoying and trivial problems and the special cases, and instead focus on the genuinely hard and interesting problems. Rubi rules are designed such that it always result in simpler expressions, which is helpful to SymPy users.
 
-[[Ondřej Čertík|https://github.com/certik]] has previously [[worked|https://github.com/sympy/sympy/pull/8036]] on implementing Rubi, which partially implements a subset of Rubi trigonometric rules in SymPy using if/then/else decision tree. Much of my ideas are inspired from his work.
+[[Ondřej Čertík|https://github.com/certik]] have previously [[worked|https://github.com/sympy/sympy/pull/8036]] on implementing Rubi, which partially implements a subset of Rubi trigonometric rules in SymPy using if/then/else decision tree. Much of my ideas are inspired from his work.
 
 My intention is to implement Rubi Integrator in SymPy which includes doing the following:
 
@@ -225,7 +226,7 @@ Implement a <code>partition()</code> function which can partition an expression(
 
 ''' match '''
 
-<code>match()</code> function tries to match leaves of <code>pattern</code> to leaves of <code>expr</code> having same head('Mul', 'Trig', etc.). <code>match()</code> terminates when the integration variable(<code>x</code>) of <code>pattern</code> and <code>expr</code> matches as symbols. If a match is not found, it uses backtracking to match another leaf of the node. ''' Note: ''' This pattern matcher can only match linear expressions i.e. the expressions in which no variable(except integration variable) repeats twice. <code>a + b*x</code> is acceptable but <code>a + a*x</code> is not.
+<code>match()</code> function tries to match leaves of <code>pattern</code> to leaves of <code>expr</code> having same head(<code>Mul</code>, <code>Trig><code>, etc.). <code>match()</code> terminates when the integration variable(<code>x</code>) of <code>pattern</code> and <code>expr</code> matches as symbols. If a match is not found, it uses backtracking to match another leaf of the node. ''' Note: ''' This pattern matcher can only match linear expressions i.e. the expressions in which no variable(except integration variable) repeats twice. <code>a + b*x</code> is acceptable but <code>a + a*x</code> is not.
 
 Example:
 ``` python
@@ -264,7 +265,7 @@ class ExpressionPattern(Pattern):
 	...
 ```
 
-Each node in the expression tree is stored as a <code>Pattern</code> object. Leaves of each <code>Pattern</code> object are sorted in order of expression head(<code>Add, Mul</code>, etc.) to better compare leaves of pattern and expression to be matched.
+Each node in the expression tree is stored as a <code>Pattern</code> object.
 
 <code>Match</code> object will do a structural matching of expression and pattern by traversing down the leaves of each node until it finds a match. If a match is not possible, it uses backtracking to traverse another leaf having same head(<code>Add, Mul</code>, etc.).
 
@@ -281,13 +282,13 @@ class Match(ExpressionPattern):
     # uses `match_wildnodes()` and `wildsequence()` to match the pattern using backtracking.
 
     def match_wildnodes(self, pattern_leaf, expr_leaf):
-    # compares `pattern_leaf` of pattern with `expr_leaf` leaf to determine a match.
     # match for wildcard happens here
+    # compares `pattern_leaf` of pattern with `expr_leaf` leaf to determine a match.
     # The function traverses the expression tree of `pattern_leaf ` to match wildnodes in `expr`
 
-    def match_wildseq(self, pattern_leaf, expr_leaf)
-    # compares `pattern_leaf` of pattern to match nodes or sequence of nodes in a expression.
+    def match_wildseq(self, pattern_leaf, expr_leaf):
     # match for wildsequence happens here
+    # compares `pattern_leaf` of pattern to match nodes or sequence of nodes in a expression.
     # The function traverses the expression tree of `pattern_leaf ` to find match in `expr`
 
 ```
@@ -342,9 +343,9 @@ Sometimes we already know the type of expression we are dealing with, in that ca
 
 *  <code>showRules</code> argument can be passed to the function <code>rubi_integrate</code> to show the rule used to evaluate the expression.
 
-*  <code>showSteps</code> argument can be passed to the function <code>rubi_integrate</code> to intermediate steps in the evaluation of the integration.
+*  <code>showSteps</code> argument can be passed to the function <code>rubi_integrate</code> to show intermediate steps in the evaluation of the integration.
 
-<code>key()</code> classifies the class of the function and returns the class of the expression. Using<code> do_one()</code>we find the rule which applies to the integrand. Example of decision tree for <code>sin_rule</code>:
+<code>key()</code> classifies the type of the function and returns the class of the expression. Using<code> do_one()</code>we find the rule which applies to the integrand. Example of decision tree for <code>sin_rule</code>:
 
 ``` python
 def sin_rule(integral):
@@ -371,6 +372,7 @@ SineRule1(context=2*sin(3), symbol=x)
 ''' Implementation of Rules '''
 
 We can implement rules directly in the decision tree itself. Example:
+
 ``` python
 def rubi_linear_rational_integrator(a,b,m,x):
     if eq(a,0):
@@ -416,6 +418,7 @@ Defining each rule as a function is a better approach as it allow us to do two a
 My goal will be to minimize the number of rules, by making them mutually exclusive while at the same time maximizing their generality.
 
 Defining each rules as separate function allows us to check the rule applied for a particular integrand(For complete sample code please refer [[this gist|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]):
+
 ``` python
 assert integral_steps((2*sympy.sin(3 + 2*x))**1,x).__class__ == SineRule2
 assert integral_steps((2*sympy.sin(3 + 0*x))**1,x).__class__ == SineRule1
@@ -468,9 +471,10 @@ def decision_tree_generator(ast_string):
     # we can generate decision tree.
 
 ```
+
 = Timeline =
 
-My vacations will start from 5th May. I will use community bonding period to discuss more about implementation of pattern matcher with my mentors. I will start working as soon as my vacations start and implement basic framework of <code>match</code> object in SymPy.
+My vacations will start from 5th May. I will use community bonding period to discuss more about implementation of pattern matcher with my mentors. I will start working as soon as my vacations start and implement basic framework of <code>Match</code> object in SymPy.
 
 ''' Community bonding period and Week 1 (30 May - 5 June) '''
 * Create basic <code>Pattern</code> class and implement <code>partition()</code> function.
@@ -485,37 +489,38 @@ My vacations will start from 5th May. I will use community bonding period to dis
 * Add tests and Submit PR.
 
 ''' Week 5 and 6 (27 June - 10 July) '''
-* Implement Rubi utility functions in SymPy.
-* Add tests for helper functions and submit PR.
-
-''' Week 7 and 8 (11 July - 24 July) '''
 * Generate decision tree for Algebraic and Logarithmic rules. I will use [https://gist.github.com/Upabjojr/bc07c49262944f9c1eb0 parser] which Francesco has written for Rubi rules compiled as [https://raw.githubusercontent.com/Upabjojr/RUBI_integration_rules/master/RUBI_DownValues_FullForm.txt AST] (generated by Mathematica).
+* Implement Rubi utility functions for Algebraic and Logarithmic SymPy.
 * Submit PR for paser.
 
-''' Week 9 (25 July - 31 July) '''
+''' Week 7 and 8 (11 July - 24 July) '''
 * Implement Algebraic and Logarithmic rules in manualintegate. I want to spend more time to implement first set of rules.
 * Add tests. Rubi already has large set of tests written in mathematica syntax. I will parse them into SymPy syntax.
 * Measure speed of integration w.r.t. normal SymPy integration.
 * Submit PR for Algebraic and Logarithmic rules.
 
-''' Week 10 and 11 (1 August - 14 August ) '''
+''' Week 9 (25 July - 31 July) '''
 * Implement Rubi rules of remaining expression types(similar to implementation of Algebraic and Logarithmic rules).
+* Implement Rubi utility functions for remaining SymPy.
 * Add tests and submit PR for remaining rules.
 
-''' Week 12 (15 August - 21 August) '''
+''' Week 10 and 11 (1 August - 14 August ) '''
 * Measure speed of Rubi Module.
 * Write Sphinx and generate LaTeX pdf documentation of rules implemented.
+
+''' Week 12 (15 August - 21 August) '''
+* Buffer period.
 * Fix bugs and complete documentation of all rules.
 
 = How do I fit in? =
 
-I have been working with SymPy for around a year now. I have been reading about pattern matching algorithms for mathematical expressions through books(such as 'The Mathematica Book' which discusses working of pattern matcher in Mathematica) and research papers to come up with better ideas on implementation of pattern matcher. I am comfortable in using Mathics(open source clone of Mathematica) and have been reading their code to understand how their pattern matching works.
+I have been working with SymPy for around a year now. I have been reading about pattern matching algorithms for mathematical expressions through books(such as 'The Mathematica Book' which discusses working of pattern matcher in Mathematica) and research papers to come up with better ideas on implementation of pattern matcher. I am comfortable in using Mathics(open source clone of Mathematica) and have been reading their code to understand how their pattern matching works. I also asked few questions about its source code on their mailing list.
 
 I have worked out my ideas for subset of rules and implemented them in gists([[implementation|https://gist.github.com/parsoyaarihant/447934dece0b2fba924f5d1e76499c4b]]) to have better understanding of the implementation. This helped me to understand the algorithm used by manualintegrate and how to add Rubi integrator to it. 
 
 = Notes =
 
-I don't have any commitments during summer and I am going to work 50-60 hours per week during Summers. My college restarts in August hence I have planned the project timeline in decreasing order of priority. I will commit myself to complete most of my work before August. I will not have major exams till mid September and thus will still be able to contribute around 30 hours in a week during college.
+I don't have any commitments during summer and I am going to work 50-60 hours per week during Summers. My college restarts in August hence I have planned the project timeline such that important work gets completed before my college restarts. I will commit myself to complete most of my work before August. I will not have major exams till mid September and thus will still be able to contribute around 30 hours in a week during college.
 
 The work done in this project will form a platform for future Rubi based projects such as solvers, matrix algebra, etc. I wish to be closely involved with development of those ideas and fixing any issues and bugs found in this module. I believe that this project will be a huge boost for integration module as well as other Rubi based projects which are currently under development. I have developed this proposal in consultation with my mentors. I have had discussions with Ondřej Čertík, Francesco Bonazzi and Aaron Meurer.
 
@@ -536,3 +541,6 @@ The work done in this project will form a platform for future Rubi based project
 # [http://www.sciencedirect.com/science/article/pii/S0747717187800275 Complexity of matching problems by Dan Benanav]
 # [https://uni-obuda.hu/journal/Lengyel_60.pdf Validating Rule-based Algorithms by László Lengyel]
 # [https://github.com/mathics/Mathics Mathics]
+
+
+<br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
